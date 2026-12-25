@@ -1,36 +1,45 @@
 name: Compile PDFs
 
 on:
-  push: {}
+  push:
+    branches: [main]
   pull_request: {}
+  workflow_dispatch: {}
 
 permissions:
   contents: read
 
+concurrency:
+  group: cv-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
 
     steps:
-    - name: Checkout repo
-      uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-    - name: Build TeX environment
-      run: docker build --tag awesome-cv .
+      - name: Build and verify the four CV editions
+        run: make ci
 
-    - name: Compile and check PDFs
-      run: |
-        docker run --rm --user "$(id -u):$(id -g)" \
-          --volume "$PWD:/doc" awesome-cv make test
+      - name: Upload verified CVs
+        uses: actions/upload-artifact@v7
+        with:
+          name: academic-cv
+          path: build/ci/dist/cv*.pdf
+          if-no-files-found: error
 
-    - uses: actions/upload-artifact@v7
-      if: always()
-      with:
-        name: examples
-        path: |
-          build/*.pdf
-          build/*.log
-          build/tests/*.pdf
-          build/tests/*.log
-          build/quality/
-        if-no-files-found: error
+      - name: Save compiler logs and page previews
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cv-diagnostics
+          path: |
+            build/ci/cv*/*.log
+            build/ci/preview/
+          retention-days: 14
+          if-no-files-found: warn

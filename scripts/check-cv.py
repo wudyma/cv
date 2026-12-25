@@ -1,4 +1,5 @@
 """Check the four rendered CVs against the local bibliography and shared profile."""
+import argparse
 import json
 import re
 import subprocess
@@ -18,6 +19,30 @@ def data(key):
 
 def norm(text):
     return re.sub(r"\W+", "", unicodedata.normalize("NFKC", text)).casefold()
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--compare", type=Path, help="Compare each rebuilt PDF with the published directory")
+published = parser.parse_args().compare
+
+
+def check_published(pdf):
+    # Ignore build timestamps, PDF object numbers and random font subset tags.
+    previous = published / Path(pdf).name
+    assert previous.is_file(), f"Missing published PDF: {previous}"
+
+    def contents(path):
+        text = read("pdftotext", "-raw", path, "-")
+        return [" ".join(page.split()) for page in text.split("\f")]
+
+    def urls(path):
+        return Counter(tuple(line.split()) for line in read("pdfinfo", "-url", path).splitlines()[1:])
+
+    def fonts(path):
+        return {line.split()[0].split("+")[-1] for line in read("pdffonts", path).splitlines()[2:]}
+
+    for field, extract in [("text", contents), ("links", urls), ("fonts", fonts)]:
+        assert extract(previous) == extract(pdf), f"{pdf}: {field} mismatch with {previous}. Rebuild with make."
 
 
 site, profile = data("site"), data("academic")
@@ -142,6 +167,8 @@ def check(short, zh):
                 assert row["url"] in urls
                 if kind == "talks":
                     assert pages[4].count(row["date"]) == 1
+    if published:
+        check_published(pdf)
     print(f"{pdf}  {len(pages)} pages, {len(shown)} works, {len(urls)} unique URLs, {len(fonts)} embedded fonts")
     return {url.replace(".app/zh", ".app") for url in urls}
 

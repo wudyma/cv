@@ -1,9 +1,12 @@
-.PHONY: all examples resume.pdf cv.pdf cv-zh.pdf cv-short.pdf cv-short-zh.pdf coverletter.pdf test clean distclean sync check-cv proof-cv
+CVS := cv cv-zh cv-short cv-short-zh
+PDFS := $(addsuffix .pdf,$(CVS))
+LATEXMK ?= latexmk
+UV := uv run --no-cache --no-project python
+IMAGE ?= zheng-cv:local
 
-LATEXMK = latexmk
-PYTHON = python3
+.PHONY: all $(PDFS) sync check-cv test proof-cv ci clean distclean
 
-all: cv.pdf cv-zh.pdf cv-short.pdf cv-short-zh.pdf
+all: $(PDFS)
 
 sync:
 	@if command -v bun >/dev/null || test -n "$$HOMEPAGE_DIR" || test -e ../homepage/lib/db/publications.json; then \
@@ -13,32 +16,39 @@ sync:
 	fi
 
 check-cv: all
-	uv run --no-cache --no-project python scripts/check-cv.py
+	$(UV) scripts/check-cv.py $(if $(PUBLISHED_DIR),--compare "$(PUBLISHED_DIR)")
 
-proof-cv: check-cv
-	uv run --no-cache --no-project python scripts/proof-cv.py
+test: check-cv
+
+proof-cv: test
+	$(UV) scripts/proof-cv.py
+
+# Use the same isolated build locally and on GitHub. Only staging and build
+# directories are writable, and a checked-in PDF cannot stand in for a build.
+ci:
+	docker build --target cv --tag "$(IMAGE)" .
+	mkdir -p build/ci/dist
+	docker run --rm --network none --user "$$(id -u):$$(id -g)" \
+		--volume "$(CURDIR)/Makefile:/doc/Makefile:ro" \
+		--volume "$(CURDIR)/cv:/doc/cv:ro" \
+		--volume "$(CURDIR)/scripts:/doc/scripts:ro" \
+		--volume "$(CURDIR)/dist:/doc/published:ro" \
+		--volume "$(CURDIR)/build/ci:/doc/build" \
+		--volume "$(CURDIR)/build/ci/dist:/doc/dist" \
+		"$(IMAGE)" make proof-cv LATEXMK="latexmk -g" PUBLISHED_DIR=/doc/published
 
 cv.pdf: entry = main
 cv-zh.pdf: entry = main-zh
 cv-short.pdf: entry = short
 cv-short-zh.pdf: entry = short-zh
-cv.pdf cv-zh.pdf cv-short.pdf cv-short-zh.pdf: sync
+$(PDFS): sync
 	mkdir -p dist
 	cd cv && $(LATEXMK) -norc -lualatex -halt-on-error -interaction=nonstopmode -outdir=../build/$(@:.pdf=) $(entry).tex
 	cp build/$(@:.pdf=)/$(entry).pdf dist/$@
 
-examples:
-	$(LATEXMK)
-
-resume.pdf coverletter.pdf:
-	$(LATEXMK) examples/$(@:.pdf=.tex)
-
-test: examples
-	$(LATEXMK) -outdir=build/tests tests/fixtures/*.tex
-	$(PYTHON) tests/check_pdfs.py
-
+# Never remove published documents or unrelated work under build/.
 clean:
-	$(LATEXMK) -c
+	$(RM) -r $(addprefix build/,$(CVS))
 
-distclean:
-	$(LATEXMK) -C
+distclean: clean
+	$(RM) -r build/ci build/preview

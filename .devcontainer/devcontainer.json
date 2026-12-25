@@ -1,7 +1,9 @@
 {
-    "name": "Zheng' CV",
+    "name": "Zheng Ma · Academic CV",
     "build": {
-        "dockerfile": "Dockerfile"
+        "context": "..",
+        "dockerfile": "../Dockerfile",
+        "target": "development"
     },
     "customizations": {
         "vscode": {

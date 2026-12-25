@@ -9,6 +9,10 @@
 *.toc
 *.fdb_latexmk
 *.synctex.gz
+*.bbl
+*.bcf
+*.blg
+*.run.xml
 /build/
 
 ## Intermediate documents:
@@ -24,6 +28,9 @@
 aux/
 main.pdf
 main.synctex.gz
+/cv/main-zh.pdf
+/cv/short.pdf
+/cv/short-zh.pdf
 
 ### Mac OS X ###
 ## Mac OS X metadata files:

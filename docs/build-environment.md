@@ -1,110 +1,66 @@
-# Build environment
+# Building the academic CV
 
-The repository's `Dockerfile` is the reference for both local builds and the
-Compile PDFs workflow. `latexmkrc` remains the shared compiler configuration.
+## Reproduce GitHub Actions
 
-| Input | Pin |
-| --- | --- |
-| TeX Live and base operating system | Multi-platform SHA-256 digest in `FROM` |
-| Additional fonts, Make, and their dependencies | Dated Debian archive URL and suite in `Dockerfile` |
-| Direct build actions | Major version tags, maintained by Dependabot |
-| tedilabs reusable workflows | `@main`, following upstream updates |
-| Workflow validation tools | tedilabs workflow defaults (`latest` where specified) |
-| GitHub runner OS | `ubuntu-latest`, following the tedilabs convention |
+Run `make ci` from the repository root with Make and Docker installed. The first
+build downloads TeX Live, uv and Debian packages. Compilation and verification
+then run without network access, using the committed bibliography and homepage
+snapshot. The container mounts the sources and published documents read-only.
 
-The base image supplies TeX Live 2026, LuaHBTeX 1.24.0, and latexmk 4.88.
-The snapshot supplies Source Sans 3 3.052 and Roboto 3.016. Both Linux amd64
-and arm64 are supported by the pinned image index; CI uses amd64.
-
-## Reproduce and inspect
-
-Run from the repository root:
-
-```sh
-docker build --pull --tag awesome-cv .
-docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/doc" awesome-cv
-docker run --rm awesome-cv sh -c \
-  'lualatex --version; latexmk -v; dpkg-query -W fonts-adobe-sourcesans3 fonts-roboto make'
-```
-
-To match the CI architecture on an ARM machine, add `--platform linux/amd64`
-to both `docker build` and `docker run`. Native TeX Live and Overleaf are useful
-alternatives, but their independently managed packages are not this baseline.
-Use a clean checkout or `make distclean` before comparing builds.
-
-## Update deliberately
-
-1. Resolve the candidate image with
-   `docker buildx imagetools inspect texlive/texlive:latest`. Replace the **index**
-   digest in `Dockerfile`, preserving amd64 and arm64 support.
-2. Review its Debian release before choosing a compatible dated
-   [Debian snapshot](https://snapshot.debian.org/). Update the archive URL and
-   suite together when needed. Do not replace the archive with a rolling mirror.
-3. Build with `docker build --pull --no-cache --tag awesome-cv .`, compile all
-   examples from a clean output directory, and inspect their PDFs. Record the
-   old and new compiler/font versions and any pagination or layout changes in
-   the PR.
-4. Dependabot checks action version tags daily and the Docker digest weekly;
-   review those PRs and rerun CI.
-   The Debian snapshot date requires a separate, deliberate update.
-
-## Shared GitHub automation
-
-The repository calls the public
-[`tedilabs/github-actions`](https://github.com/tedilabs/github-actions/tree/main)
-workflows through `@main`:
-
-| Local workflow | Shared workflow | Behavior |
+| Local output | GitHub artifact | Contents |
 | --- | --- | --- |
-| `yaml.integration.yaml` | `yaml.yamllint.yaml` | YAML lint with the repository configuration |
-| `github-actions.integration.yaml` | `github-actions.integration.yaml` | jactionlint, ShellCheck, and workflow schema validation |
-| `github.pr.yaml` | `github.pr.auto-assign.yaml` | Assign the author and request a maintainer review |
-| `github.pr.yaml` | `github.pr.auto-label.yaml` | Area labels and PR size labels |
-| `github.pr.yaml`, `github.issue.yaml` | `github.issue.welcome.yaml` | Separate first-issue and first-PR greetings |
-| `github.repo.yaml` | `github.repo.sync-labels.yaml` | Preview on PRs, updates on master; preserve other labels |
+| `build/ci/dist/` | `academic-cv` | Four verified PDFs |
+| `build/ci/cv*/` | `cv-diagnostics` | Available LuaLaTeX logs |
+| `build/ci/preview/` | `cv-diagnostics` | Color and grayscale pages and comparison sheets |
 
-These callers follow the layout used by
-[`tedilabs/terraform-aws-network`](https://github.com/tedilabs/terraform-aws-network/tree/main/.github/workflows),
-with `master` as this repository's default branch, English greetings, and the
-existing CODEOWNERS as reviewer candidates. `ubuntu-latest`, validation tool
-versions, and PR-size thresholds use the shared defaults. The LaTeX build remains
-project-specific and runs inside the pinned Docker environment.
+The [workflow](../.github/workflows/main.yml) runs on pushes to `main`, pull
+requests and manual dispatch. It saves available diagnostics for 14 days,
+including after failed builds. It does not publish to the homepage.
 
-No organization secrets are needed for these workflows; they use `GITHUB_TOKEN`.
-`pull_request_target` is used for PR metadata only and does not execute PR code.
-Build and validation run on `pull_request`. The shared Actions integration posts
-a report comment when permitted; on fork PRs, GitHub restricts the token to read
-access and the shared reporting action tolerates inability to post a comment.
+The [checks](../scripts/check-cv.py) validate page counts, margins, embedded
+fonts, reading order, author order, titles, links, bookmarks and grant roles.
+CI also compares the embedded typefaces and each page's text and URL targets
+with the PDFs in `dist/`. Timestamps and font subset identifiers may vary. Review the
+rendered pages for changes in spacing, color and typography.
 
-Project area labels are in `.github/labels.yaml`; common labels follow tedilabs
-in `.github/labels.common.yaml`. The label-sync matrix previews both files on PRs
-and applies them after merge, preserving labels not listed in either file.
-The shared PR-size workflow uses its own counting defaults, including the
-15/100/500/1000 thresholds, without the previous exclusions for examples/fonts.
+## Native builds
 
-The shared workflows intentionally track upstream `main`, including their nested
-composite actions. Tool and runner defaults also follow upstream. Automation can
-therefore change without a commit here; the TeX image and Debian package
-snapshot remain pinned separately. YAML and GitHub Actions validation have
-separate files, path filters, and concurrency groups.
+Use TeX Live 2026 with LuaLaTeX, latexmk, citeproc-lua, CTeX, LuaTeX-ja,
+Libertinus Serif and STIX Two Text. Install Noto Serif CJK SC and Noto Sans CJK SC
+for the published Chinese layout. Fandol is available as a fallback.
+The [bundled fonts](../cv/fonts/) include Source Sans Pro 3.006 Regular and
+Semibold to keep publication titles consistent across TeX Live releases.
 
-For local workflow checks, the commands below use the current shared conventions.
-Consult the CI job log and upstream workflow for exact versions when reproducing
-a lint failure; these tools are intentionally not locked in this repository.
+| Task | Additional tools |
+| --- | --- |
+| Read data from a local homepage checkout | Bun |
+| Run `make test` | uv, Python 3 and Poppler utilities |
+| Run `make proof-cv` | The test tools plus Ghostscript and optional ImageMagick for contact sheets |
+| Build the research statement | Biber for the bibliography |
+
+Run `make` to refresh `dist/`. For editor previews, `latexmk` uses the
+[shared configuration](../.latexmkrc) and writes to `aux/` beside the source.
+From the repository root, bare `latexmk` builds the four CVs from the snapshot.
+The VS Code LaTeX Workshop recipe runs it on the active document.
+
+The [research](../research-statement/) and [teaching](../teaching-statement/)
+statements are maintained separately. Build either one from the repository root.
 
 ```sh
-mise exec jactionlint@2.1.0 shellcheck@latest -- jactionlint --profile=correctness
-uvx yamllint --config-file .yamllint.yaml .
-uvx check-jsonschema --builtin-schema vendor.github-workflows \
-  .github/workflows/*.yaml .github/workflows/*.yml
+latexmk research-statement/main.tex
+latexmk teaching-statement/main.tex
 ```
 
-Digest pinning follows [Docker's build guidance](https://docs.docker.com/build/building/best-practices/#pin-base-image-versions).
-Archived APT metadata requires `check-valid-until=no`, as documented by
-[Debian snapshot](https://snapshot.debian.org/); package signatures are still
-verified. Pins receive no automatic security fixes until an update is merged.
+`make clean` clears the four native CV build directories. `make distclean`
+also clears the isolated CI outputs and preview directory. Both keep `dist/`.
 
-This is a reproducible dependency baseline, not a promise of byte-identical
-PDFs or container layers. Build timestamps, `\today`, processor architecture,
-and the hosted runner image can still differ. Preserve the checkout commit and
-the architecture when reporting a rendering problem.
+## Environment updates
+
+The [Dockerfile](../Dockerfile) pins the TeX Live and uv images by digest
+and installs packages from a signed, dated Debian snapshot. The development
+container extends the same build environment with editor tools.
+
+When updating a base image, check the supported architectures, Debian suite
+and snapshot date together. After changing any pin, run `make ci`, inspect
+the contact sheets and verify that the Chinese and English titles still fit.
+Dependabot checks workflow actions daily and Docker images weekly.

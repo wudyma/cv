@@ -1,8 +1,9 @@
-$pdf_mode = 4;          # lualatex
-$lualatex = 'lualatex -interaction=nonstopmode -synctex=1 %O %S';
-$bibtex_use = 2;        # use biber
-$biber = 'biber %O %S';
-
-# Output to build/ (relative to the directory latexmk is run from)
-$aux_dir = 'aux';
-@default_files = ('main.tex');
+# Run beside each source so Lua, fonts, images and bibliographies resolve
+# the same way from the repository root and from the document directories.
+$pdf_mode = 4;
+$do_cd = 1;
+$lualatex = 'lualatex -interaction=nonstopmode -halt-on-error -file-line-error -synctex=1 %O %S';
+$out_dir = 'aux';
+@default_files = -f 'cv/main.tex'
+    ? qw(cv/main.tex cv/main-zh.tex cv/short.tex cv/short-zh.tex)
+    : ('main.tex');
