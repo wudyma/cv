@@ -1,0 +1,111 @@
+[
+  {
+    "title": [
+      "DeepRTE · Pre-trained Attention-based Neural Network for Radiative Transfer",
+      "DeepRTE · 基于注意力机制的辐射输运预训练神经算子"
+    ],
+    "venues": [
+      {
+        "slides": "2026-07-19",
+        "venue": [
+          "CSIAM-BDAI, Xiamen",
+          "中国工业与应用数学学会大数据与人工智能会议，厦门"
+        ]
+      },
+      {
+        "slides": "2026-02-01",
+        "venue": [
+          "Research seminar, Beijing",
+          "学术研讨会，北京"
+        ]
+      },
+      {
+        "slides": "2025-12-28",
+        "venue": [
+          "Workshop on Multiscale Nonequilibrium Flows in Rarefied Gases and Turbulence, Southern University of Science and Technology, Shenzhen",
+          "稀薄气体与湍流的多尺度非平衡流动学术研讨会，南方科技大学，深圳"
+        ]
+      },
+      {
+        "slides": "2025-09-20",
+        "venue": [
+          "SHSIAM, Shanghai",
+          "上海工业与应用数学学会（SHSIAM），上海"
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      "Neural Networks for Multiscale Kinetic Equations",
+      "神经网络求解多尺度动理学方程"
+    ],
+    "venues": [
+      {
+        "slides": "2025-08-18",
+        "venue": [
+          "14th CMS Conference on Computational Mathematics, Changsha",
+          "第十四届中国数学会计算数学年会，长沙"
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      "Solve Kinetic Equations with Deep Learning",
+      "利用深度学习方法求解动理学方程"
+    ],
+    "venues": [
+      {
+        "slides": "2025-07-20",
+        "venue": [
+          "CSIAM-BDAI, Shanghai",
+          "中国工业与应用数学学会大数据与人工智能会议，上海"
+        ]
+      },
+      {
+        "slides": "2025-07-10",
+        "venue": [
+          "HKSIAM, Hong Kong",
+          "HKSIAM 2025，香港"
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      "Uniformly Accurate Machine Learning-Based Hydrodynamic Models for Kinetic Equations",
+      "基于机器学习的动理学方程一致精确流体模型"
+    ],
+    "venues": [
+      {
+        "date": [
+          "Dec 2020",
+          "2020.12"
+        ],
+        "venue": [
+          "Second Young Researcher Workshop on the Mathematical Foundations of Machine Learning, Beijing Academy of Artificial Intelligence",
+          "第二届机器学习数学基础青年学者研讨会，北京智源人工智能研究院"
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      "A Fast Spectral Method for the Inelastic Boltzmann Collision Operator",
+      "非弹性玻尔兹曼碰撞算子的快速谱方法"
+    ],
+    "venues": [
+      {
+        "date": [
+          "Dec 2018",
+          "2018.12"
+        ],
+        "venue": [
+          "Mini-Workshop on Innovative Trends in the Numerical Analysis and Simulation of Kinetic Equations, Mathematisches Forschungsinstitut Oberwolfach, Germany",
+          "动理学方程数值分析与模拟新进展研讨会，德国奥伯沃尔法赫数学研究所"
+        ]
+      }
+    ]
+  }
+]

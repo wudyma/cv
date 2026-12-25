@@ -1,79 +1,8 @@
-%-------------------------------------------------------------------------------
-%	SECTION TITLE
-%-------------------------------------------------------------------------------
-\cvsection{Talks}
-
-
-%-------------------------------------------------------------------------------
-%	CONTENT
-%-------------------------------------------------------------------------------
-\begin{cventries}
-
-%---------------------------------------------------------
-  \cventry
-    {BAAI Workshop} % Role
-    {The Second Young Researcher Workshop on the Mathematic Foundation of Machine Learning} % Event
-    {Beijing, China} % Location
-    {Dec. 2020} % Date(s)
-    {
-      \begin{cvitems} % Description(s)
-        \item {Title: Uniformly accurate machine learning‑based hydrodynamic models for kinetic equations}
-      \end{cvitems}
-    }
-
-
-%---------------------------------------------------------
-  \cventry
-    {CSIAM 2020} % Role
-    {Mathematic Foundation and Applications of Deep Learning} % Event
-    {Changsha, China} % Location
-    {Oct. 2020} % Date(s)
-    {
-      \begin{cvitems} % Description(s)
-        \item {Title: Uniformly accurate machine learning‑based hydrodynamic models for kinetic equations}
-      \end{cvitems}
-    }
-
-%---------------------------------------------------------
-  \cventry
-    {Oberwolfach Mini-Workshop} % Role
-    {Innovative Trends in the Numerical Analysis \& Simulation of
-      Kinetic Equations} % Event
-    {Oberwolfach, Germanny} % Location
-    {Dec. 2018} % Date(s)
-    {
-      \begin{cvitems} % Description(s)
-        \item {Title: A Fast Spectral Method for the Inelastic Boltzmann Collision Operator}
-      \end{cvitems}
-    }
-
-%---------------------------------------------------------
-  \cventry
-    {Mini-Symposium on Numerical Simulation and Mathematical Modeling of
-      Kinetic Equations} % Role
-    {The 10th International Conference on Computational Physics} % Event
-    {Macao, China} % Location
-    {Jan. 2017} % Date(s)
-    {
-      \begin{cvitems} % Description(s)
-        \item {Title: Uncertainty Quantification for Linear Transport Equation
-          with Random Inputs: Analysis and Numerics}
-      \end{cvitems}
-    }
-
-%---------------------------------------------------------
-  \cventry
-    {Session on UQ/Stochastic} % Role
-    {XVI International Conference on Hyperbolic Problems: Theory Numerics,
-      Applications} % Event
-    {Aachen, Germanny} % Location
-    {Aug. 2016} % Date(s)
-    {
-      \begin{cvitems} % Description(s)
-        \item {Title: Uncertainty Quantification for Conservation Laws: A
-          Discrete Stochastic Galerkin Approach}
-      \end{cvitems}
-    }
-
-%---------------------------------------------------------
-\end{cventries}
+\cvheading[\external{\site/talks}{\local{Talk archive}{报告资料}}]{\local{Selected talks}{学术报告选录}}
+% One date per venue. The August 2025 title follows session M24 in the
+% 14th CMS Conference on Computational Mathematics programme, page 38.
+\newcommand{\talkgroup}[2]{\record[\local{9.5pt}{13pt}]{}{%
+  {\balanced\local{\semiserif\sizeat{11.2}{14.2}}{\han}#1\par}\vspace{1.5pt}#2}}
+\newcommand{\occasion}[2]{%
+  \detail{\noindent\llap{\makebox[\datewidth][l]{\datefield{#1}}}#2}}
+\directlua{cvdata.talks()}

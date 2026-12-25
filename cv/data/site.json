@@ -1,0 +1,179 @@
+{
+  "email": "zhengma@sjtu.edu.cn",
+  "github": "https://github.com/wudyma",
+  "areas": {
+    "mathematics": {
+      "name": [
+        "Computational mathematics",
+        "计算数学"
+      ],
+      "mark": 0
+    },
+    "machineLearning": {
+      "name": [
+        "Scientific machine learning",
+        "科学机器学习"
+      ],
+      "mark": 1
+    },
+    "quantum": {
+      "name": [
+        "Quantum scientific computing",
+        "量子科学计算"
+      ],
+      "mark": 2
+    }
+  },
+  "software": {
+    "Code": "https://github.com/wudyma/deeprte",
+    "Models": "https://huggingface.co/mazhengcn/deeprte",
+    "Dataset": "https://huggingface.co/datasets/mazhengcn/rte-dataset",
+    "Guide": "https://zheng-homepage.netlify.app/blog/deeprte"
+  },
+  "students": [
+    {
+      "name": "Nan Zhou",
+      "nameZh": "周楠",
+      "type": "phd",
+      "status": "current",
+      "period": [
+        2022
+      ]
+    },
+    {
+      "name": "Chen Min",
+      "nameZh": "闵辰",
+      "type": "phd",
+      "status": "current",
+      "period": [
+        2022
+      ]
+    },
+    {
+      "name": "Jishen Peng",
+      "nameZh": "彭及申",
+      "type": "phd",
+      "status": "current",
+      "period": [
+        2024
+      ]
+    },
+    {
+      "name": "Enze Jiang",
+      "nameZh": "蒋恩泽",
+      "type": "phd",
+      "status": "current",
+      "period": [
+        2024
+      ]
+    },
+    {
+      "name": "Tongrun Lin",
+      "nameZh": "林同润",
+      "type": "phd",
+      "status": "current",
+      "period": [
+        2025
+      ]
+    },
+    {
+      "name": "Gengyuan Liu",
+      "nameZh": "刘耕源",
+      "type": "phd",
+      "status": "current",
+      "period": [
+        2025
+      ]
+    },
+    {
+      "name": "Yekun Zhu",
+      "nameZh": "竺烨锟",
+      "type": "phd",
+      "status": "former",
+      "period": [
+        2021,
+        2026
+      ],
+      "position": [
+        "First position: TikTok, Hangzhou, China",
+        "毕业去向 · TikTok（杭州）"
+      ]
+    },
+    {
+      "name": "Keke Wu",
+      "nameZh": "吴科科",
+      "type": "phd",
+      "status": "former",
+      "period": [
+        2021,
+        2024
+      ],
+      "position": [
+        "First position: Postdoc at Suzhou Institute for Advanced Research, University of Science and Technology of China",
+        "毕业去向 · 中国科学技术大学苏州高等研究院博士后"
+      ]
+    },
+    {
+      "name": "Xiongbin Yan",
+      "nameZh": "燕雄斌",
+      "type": "postdoc",
+      "status": "former",
+      "period": [
+        2022,
+        2024
+      ],
+      "position": [
+        "First position: Associate Professor of Institute of Computational Mathematics, Lanzhou University",
+        "出站去向 · 兰州大学计算数学研究所副教授"
+      ]
+    }
+  ],
+  "talks": {
+    "2026-07-19": {
+      "date": "2026-07-19",
+      "url": "https://zheng-talks.netlify.app/2026-07-19/"
+    },
+    "2026-02-01": {
+      "date": "2026-02-01",
+      "url": "https://zheng-talks.netlify.app/2026-02-01/"
+    },
+    "2025-12-28": {
+      "date": "2025-12-28",
+      "url": "https://zheng-talks.netlify.app/2025-12-28/"
+    },
+    "2025-09-20": {
+      "date": "2025-09-20",
+      "url": "https://zheng-talks.netlify.app/2025-09-20/"
+    },
+    "2025-08-18": {
+      "date": "2025-08-18",
+      "url": "https://zheng-talks.netlify.app/2025-08-18/"
+    },
+    "2025-07-20": {
+      "date": "2025-07-20",
+      "url": "https://zheng-talks.netlify.app/2025-07-20/"
+    },
+    "2025-07-10": {
+      "date": "2025-07-10",
+      "url": "https://zheng-talks.netlify.app/2025-07-10/"
+    }
+  },
+  "teachings": {
+    "numerical-analysis": {
+      "date": "2026-11-27",
+      "url": "https://zheng-teachings.netlify.app/numerical-analysis/"
+    },
+    "deep-learning-ai": {
+      "date": "2026-12-10",
+      "url": "https://zheng-teachings.netlify.app/deep-learning-ai/"
+    },
+    "computational-methods": {
+      "date": "2026-09-22",
+      "url": "https://zheng-teachings.netlify.app/computational-methods/"
+    },
+    "ai4pde": {
+      "date": "2026-10-07",
+      "url": "https://zheng-teachings.netlify.app/ai4pde/"
+    }
+  }
+}

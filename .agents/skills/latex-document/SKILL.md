@@ -1,76 +1,25 @@
 ---
 name: latex-document
-description: >
-  Universal LaTeX document skill: create, compile, and convert any document to
-  professional PDF with PNG previews. Supports resumes, reports, cover letters,
-  invoices, academic papers, theses/dissertations, academic CVs, presentations
-  (Beamer), scientific posters, formal letters, exams/quizzes, books,
-  cheat sheets, reference cards, exam formula sheets,
-  fillable PDF forms (hyperref form fields), conditional content (etoolbox toggles),
-  mail merge from CSV/JSON (Jinja2 templates), version diffing (latexdiff),
-  charts (pgfplots + matplotlib), tables (booktabs + CSV import), images (TikZ),
-  Mermaid diagrams, AI-generated images, watermarks, landscape pages,
-  bibliography/citations (BibTeX/biblatex), multi-language/CJK (auto XeLaTeX),
-  algorithms/pseudocode, colored boxes (tcolorbox), SI units (siunitx),
-  Pandoc format conversion (Markdown/DOCX/HTML ↔ LaTeX),
-  and PDF-to-LaTeX conversion of handwritten or printed documents (math, business,
-  legal, general). Compile script supports pdflatex, xelatex, lualatex with
-  auto-detection, latexmk backend, texfot log filtering, PDF/A output, and
-  verbosity control (--verbose/--quiet). Empirically optimized scaling: single agent 1-10 pages, split
-  11-20, batch-7 pipeline 21+. Use when user asks to: (1) create a resume/CV/cover
-  letter, (2) write a LaTeX document, (3) create PDF with tables/charts/images,
-  (4) compile a .tex file, (5) make a report/invoice/presentation, (6) anything
-  involving LaTeX or pdflatex, (7) convert/OCR a PDF to LaTeX, (8) convert
-  handwritten notes, (9) create charts/graphs/diagrams, (10) create slides,
-  (11) write a thesis or dissertation, (12) create an academic CV, (13) create
-  a poster, (14) create an exam/quiz, (15) create a book, (16) convert between
-  document formats (Markdown, DOCX, HTML to/from LaTeX), (17) generate Mermaid
-  diagrams for LaTeX, (18) create a formal business letter, (19) create a cheat
-  sheet or reference card, (20) create an exam formula sheet or crib sheet,
-  (21) condense lecture notes/PDFs into a cheat sheet,
-  (22) create a fillable PDF form with text fields/checkboxes/dropdowns,
-  (23) create a document with conditional content/toggles (show/hide sections),
-  (24) generate batch/mail-merge documents from CSV/JSON data,
-  (25) create a version diff PDF (latexdiff) highlighting changes between documents,
-  (26) create a homework or assignment submission with problems and solutions,
-  (27) create a lab report with data tables, graphs, and error analysis,
-  (28) encrypt or password-protect a PDF,
-  (29) merge multiple PDFs into one,
-  (30) optimize/compress a PDF for web or email,
-  (31) lint or check a LaTeX document for common issues,
-  (32) count words in a LaTeX document,
-  (33) analyze document statistics (figures, tables, citations),
-  (34) fetch BibTeX from a DOI,
-  (35) convert a Graphviz .dot file to PDF/PNG,
-  (36) convert a PlantUML .puml file to PDF/PNG,
-  (37) create a one-pager/fact sheet/executive summary,
-  (38) create a datasheet or product specification sheet,
-  (39) extract pages from a PDF (page ranges, odd/even),
-  (40) check LaTeX package availability before compiling,
-  (41) analyze citations and cross-reference with .bib files,
-  (42) debug LaTeX compilation errors,
-  (43) make a document accessible (PDF/A, tagged PDF),
-  (44) create lecture notes or course handouts,
-  (45) fill an existing PDF form (fillable fields or non-fillable with annotations),
-  (46) extract text or tables from a PDF (pdfplumber, pypdf),
-  (47) OCR a scanned PDF to text (pytesseract),
-  (48) create a PDF programmatically with reportlab (Canvas, Platypus),
-  (49) rotate or crop PDF pages (pypdf),
-  (50) add a watermark to an existing PDF,
-  (51) extract metadata from a PDF (title, author, subject).
+description: Create, edit, compile and preview LaTeX documents, including articles, teaching materials, bilingual documents, posters, slides, bibliographies, CVs and PDF conversions. For this repository's four academic CVs use academic-cv-builder.
 ---
 
 # LaTeX Document Skill
 
-Create any LaTeX document, compile to PDF, and generate PNG previews. Convert PDFs of any type to LaTeX.
+## Existing projects
+
+Follow the existing entry points, engine, output directories and font choices. For the bilingual CV in this repository, read [the project CV workflow](../academic-cv-builder/SKILL.md) and use its LuaLaTeX targets. The Lua bibliography and vector graphics require LuaLaTeX even for Chinese. Use the templates below for new documents when they fit the brief.
+
+For literature and design edits, inspect rendered pages as well as the compiler log. Check line breaks, label alignment, embedded fonts and text extraction. A clean log alone cannot detect a misplaced link or a visually crowded page. For a project with no specific proofing tool, render the final PDF with `pdftoppm -png -scale-to 1300 document.pdf page` and inspect the images.
+
+Use uv for Python and Bun for JavaScript. Keep existing lockfiles. Skip dependency installation if the project already builds.
 
 ## Workflow: Create Documents
 
 1. Determine document type (resume, report, letter, invoice, article, thesis, academic CV, presentation, poster, exam, book, cheat sheet)
 2. **If poster:** Run the poster sub-workflow (see [Poster Sub-Workflow](#poster-sub-workflow) below), then skip to step 5.
 3. **If cheat sheet / reference card:** Run the cheat sheet sub-workflow (see [Cheat Sheet / Reference Card Sub-Workflow](#cheat-sheet--reference-card-sub-workflow) below), then skip to step 5.
-4. **Ask the user which enrichment elements they want** (use AskUserQuestion tool with multiSelect). Offer relevant options based on document type:
-   - **AI-generated images** -- custom illustrations, diagrams, photos (uses generate-image skill)
+4. Use the requested visual elements. Clarify only missing choices that would materially change the result. Options include
+   - **AI-generated images** -- custom illustrations, diagrams, photos
    - **Charts/graphs** -- bar, line, pie, scatter, heatmap (pgfplots or matplotlib)
    - **Flowcharts/diagrams** -- process flows, architecture, decision trees (TikZ or Mermaid)
    - **Citations/bibliography** -- academic references, footnotes, works cited (BibTeX/biblatex)
@@ -80,8 +29,8 @@ Create any LaTeX document, compile to PDF, and generate PNG previews. Convert PD
 5. Copy the appropriate template from `assets/templates/` or write from scratch
 6. Customize content based on user requirements
 7. Generate external assets based on user's element choices:
-   - AI images: `python3 <skill_path>/../generate-image/scripts/generate_image.py "prompt" --output ./outputs/figure.png`
-   - matplotlib charts: `python3 <skill_path>/scripts/generate_chart.py <type> --data '<json>' --output chart.png`
+   - Use the available image tool when the user requests illustrations.
+   - matplotlib charts: `uv run --project <skill_path> <skill_path>/scripts/generate_chart.py <type> --data '<json>' --output chart.png`
    - Mermaid diagrams: `bash <skill_path>/scripts/mermaid_to_image.sh diagram.mmd output.png`
 8. **For documents 5+ pages:** Review the [Long-Form Document Anti-Patterns](#long-form-document-anti-patterns-must-read-for-reports-theses-books) section and run the Content Generation Checklist before compiling. Key rules: prefer prose over bullets, include global list compaction, escape `<`/`>` in text mode, vary section formats, limit `\newpage`, size images at 0.75-0.85 textwidth.
 9. Compile with `scripts/compile_latex.sh` (auto-detects XeLaTeX for CJK/RTL, glossaries, bibliography)
@@ -117,7 +66,6 @@ Convert existing PDFs (handwritten notes, printed reports, legal docs) to LaTeX.
 
 **Quick steps**: Split PDF into page images (`scripts/pdf_to_images.sh`), select a conversion profile, create shared preamble, apply scaling strategy, validate with `scripts/validate_latex.py`, concatenate, compile.
 
-**Scaling strategy**: 1-10 pages = single agent; 11-20 pages = split in half (2 agents); 21+ pages = batch-7 pipeline (ceil(N/7) agents with `run_in_background: true`).
 
 **Conversion profiles** (in `references/profiles/`): `math-notes.md` (equations, theorems -- has beautiful mode), `business-document.md` (reports, memos), `legal-document.md` (contracts, statutes), `general-notes.md` (handwritten, mixed content).
 
@@ -127,15 +75,15 @@ Fill existing PDF forms -- both fillable (with form fields) and non-fillable (im
 
 **Step 1: Check form type:**
 ```bash
-python3 <skill_path>/scripts/pdf_check_form.py form.pdf
+uv run --project <skill_path> <skill_path>/scripts/pdf_check_form.py form.pdf
 ```
 
 **If fillable** (has form fields):
 ```bash
 # Extract field metadata
-python3 <skill_path>/scripts/pdf_extract_fields.py form.pdf field_info.json
+uv run --project <skill_path> <skill_path>/scripts/pdf_extract_fields.py form.pdf field_info.json
 # Create field_values.json with values for each field, then fill
-python3 <skill_path>/scripts/pdf_fill_form.py form.pdf field_values.json output.pdf
+uv run --project <skill_path> <skill_path>/scripts/pdf_fill_form.py form.pdf field_values.json output.pdf
 ```
 
 **If non-fillable** (no form fields):
@@ -144,9 +92,9 @@ python3 <skill_path>/scripts/pdf_fill_form.py form.pdf field_values.json output.
 bash <skill_path>/scripts/pdf_to_images.sh form.pdf ./tmp/pages
 # Visually identify fields, create fields.json with bounding boxes
 # Validate bounding boxes (+ optional validation image)
-python3 <skill_path>/scripts/pdf_validate_boxes.py fields.json --image page_1.png --output validation.png --page 1
+uv run --project <skill_path> <skill_path>/scripts/pdf_validate_boxes.py fields.json --image page_1.png --output validation.png --page 1
 # Fill with text annotations
-python3 <skill_path>/scripts/pdf_fill_annotations.py form.pdf fields.json output.pdf
+uv run --project <skill_path> <skill_path>/scripts/pdf_fill_annotations.py form.pdf fields.json output.pdf
 ```
 
 ## Workflow: Advanced PDF Operations
@@ -381,7 +329,7 @@ When uncertain about LaTeX patterns, compilation issues, or document quality, co
 
 ### Compile & Output
 - Run compile script from the directory containing the .tex file, or use absolute paths
-- Place output .tex files in `./outputs/` for user visibility
+- Keep existing project outputs in their established locations.
 - After compilation, read the PNG preview files to show the user how the document looks
 - PNG previews require `poppler-utils` (auto-installed by script)
 

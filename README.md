@@ -1,32 +1,108 @@
 # Academic Documents — Zheng Ma
 
-LaTeX sources for the academic documents of **Zheng Ma**, Tenure-track Associate Professor of Mathematics at Shanghai Jiao Tong University.
+LaTeX sources for the academic documents of [Zheng Ma 马征](https://zheng-homepage.netlify.app/), Associate Professor in the School of Mathematical Sciences at Shanghai Jiao Tong University.
 
 ## Documents
 
 | Document | Source | Output |
 |---|---|---|
-| Curriculum Vitae | `cv/` | `output/cv.pdf` |
-| Research Statement | `research-statement/` | `output/research-statement.pdf` |
-| Teaching Statement | `teaching-statement/` | `teaching-statement/output/` |
+| Curriculum Vitae · English | `cv/main.tex` | [dist/cv.pdf](dist/cv.pdf) |
+| 学术简历 · 中文 | `cv/main-zh.tex` | [dist/cv-zh.pdf](dist/cv-zh.pdf) |
+| Selected CV · English | `cv/short.tex` | [dist/cv-short.pdf](dist/cv-short.pdf) |
+| 学术简历精选版 · 中文 | `cv/short-zh.tex` | [dist/cv-short-zh.pdf](dist/cv-short-zh.pdf) |
+| Research Statement | `research-statement/` | [dist/research-statement.pdf](dist/research-statement.pdf) |
+| Teaching Statement | `teaching-statement/` | [dist/teaching-statement.pdf](dist/teaching-statement.pdf) |
+
+## Build the academic CV
+
+Run `make` to build the two six-page CVs and both two-page selections in
+`dist/`. To build one edition, use a target such as `make cv-short-zh.pdf`.
+With uv and Poppler installed, `make check-cv` also checks the rendered page
+counts, text, paper IDs, author order, translated titles, bookmarks, link
+destinations, grant roles, fonts and margins. The checks run offline.
+
+Run `make proof-cv` to also create page previews in `build/preview/`. It
+uses Poppler for color and Ghostscript for grayscale so the two renderers
+can be compared. ImageMagick's `montage`, when installed, adds side-by-side
+profiles and contact sheets for the long, short and print editions.
+
+Use a full TeX Live installation (tested with 2026) with LuaLaTeX, latexmk,
+citeproc-lua, CTeX and LuaTeX-ja. Install Noto Serif CJK SC and Noto Sans CJK SC
+for the same Chinese layout as the PDFs. Fandol is the fallback. TeX Live
+supplies Libertinus Serif, STIX Two Text and Source Sans Pro. The wordmark and the static
+Space Grotesk and JetBrains Mono fonts are in `cv/fonts/`.
+
+The original paper titles use Source Sans Pro Semibold in English and
+Regular below the Chinese translations. Translated titles pair Noto Serif
+CJK SC Bold with STIX Two Text Semibold for Latin text. Adjust the title
+styles in `cv/contents/publications.tex`. For an awkward break in a technical
+name, keep the phrase together in `cv/publications.lua` so the bibliography
+and PDF bookmarks retain the published spelling.
+
+Without the sibling repositories, the build uses the included snapshot.
+To build without Make or Bun, change into `cv/` and run LuaLaTeX twice
+on the desired entry file, for example `lualatex short-zh.tex`.
+
+### Update the four editions
+
+1. With Bun installed, `make` first reads the local homepage at `../homepage`.
+   Set `HOMEPAGE_DIR` to use another checkout. The sync script reads data
+   literals and JSON without running the site, fetching URLs or modifying
+   the website. Use `bun run scripts/sync.ts --check --require-site` to
+   check for changes without writing the snapshot.
+2. Update papers, selected works and people in the homepage repository.
+   Research area names, marks, email, GitHub and DeepRTE links come from
+   the same source. Dates and links for public slides use the adjacent
+   `talks/dist/talks-metadata.json` and `teachings/dist/teachings-metadata.json`
+   when present. The generated files are `cv/publications.bib` and
+   `cv/data/site.json`. Manual edits to these files can be overwritten.
+3. Use the publication UUID in `cv/data/editions.json` to set a stable citation
+   key, a Chinese reading title and any verified bibliographic corrections.
+   The Chinese CV also displays the original English title. Remove superseded
+   field overrides when the homepage catches up. Full CVs mark homepage
+   selections with a diamond. The short CVs include those selections and
+   the papers cited on page one, retaining their full CV identifiers.
+   In the short editions, click the symbol below an identifier to return
+   to the corresponding research area on page one.
+4. Edit bilingual research summaries, citation links and service sources in
+   `cv/data/academic.json`. Line breaks in descriptions set the wrapping
+   within a column. Use `related` to assign a topic symbol to a selected
+   paper without adding it to the first-page links. Edit projects and PI roles in `grants.json`,
+   course groups in `teaching.json` and grouped presentations in `talks.json`
+   in the same directory. Use the slide ID for a linked talk. Appointments,
+   education and awards are shared in `cv/contents/`. Set the revision month
+   in `cv/main.tex`.
+5. After adding records, run `make check-cv` and inspect the affected pages.
+   The split between recent and older papers is in `cv/contents/publications.tex`.
+   Publication labels and all five first-page links are generated by Lua.
 
 ## Structure
 
 ```
 cv/
-  main.tex              # Main document (personal info, layout)
+  main.tex              # English entry point, shared document order and revision
+  main-zh.tex           # Chinese entry point
+  short.tex             # English two-page selection
+  short-zh.tex          # Chinese two-page selection
+  data/                 # Bilingual records and the local homepage snapshot
+  data.lua              # Data reader and edition filters
+  academic.sty          # Page layout, typography and links
+  seal.lua              # Vector marks from the homepage
+  orbit.lua             # Print rendering of the homepage orbit
+  fonts/                # Wordmark and website fonts
   publications.bib      # BibTeX bibliography
-  awesome-cv.cls        # Class file (Awesome CV template)
+  publications.lua      # Bibliography formatting
   .latexmkrc
   contents/
     experience.tex      # Academic positions
     education.tex       # Degrees
     publications.tex
     students.tex        # Supervised students
-    committees.tex      # Service & committees
-    extracurricular.tex
+    grants.tex          # Research grants and software
+    extracurricular.tex # Teaching
     honors.tex          # Awards
-    presentation.tex
+    presentation.tex    # Grouped talks and links
+    service.tex         # Conference roles and sources
 
 research-statement/
   main.tex
@@ -44,6 +120,12 @@ research-statement/
 teaching-statement/
   main.tex
   .latexmkrc
+```
+
+## Original Awesome CV template documentation
+
+The following notes describe the upstream template and its example files.
+For the personal academic CV, use the build instructions above.
 
 Please help keep this project alive! Donations are welcome and will go towards further development of this project.
 
@@ -100,7 +182,7 @@ Run commands from the **repository root**, where `latexmkrc` and `awesome-cv.cls
 latexmk
 ```
 
-This builds the cover letter, CV, and résumé into `build/coverletter.pdf`, `build/cv.pdf`, and `build/resume.pdf`. `make` runs the same command. Generated PDFs, logs, and SyncTeX files stay in `build/`; the committed PDFs in `examples/` are previews and are not overwritten.
+In the upstream template, the example outputs are written to `build/`.
 
 To build one document, or rebuild it automatically while editing:
 
@@ -109,7 +191,7 @@ latexmk examples/resume.tex
 latexmk -pvc examples/resume.tex
 ```
 
-The existing `make resume.pdf`, `make cv.pdf`, and `make coverletter.pdf` shortcuts also write to `build/`. For your own document, run `latexmk your-cv.tex` from the repository root; keep its input and image paths relative to that root.
+The `make resume.pdf` and `make coverletter.pdf` shortcuts also write to `build/`.
 
 The shared [latexmkrc](latexmkrc) selects LuaLaTeX, enables SyncTeX, stops on compilation errors, and lets latexmk rerun the compiler and track dependencies. Repeating a build without changes skips compilation.
 
@@ -158,24 +240,7 @@ Run `make test` before submitting changes. The Docker image includes the PDF ins
 
 CI uploads PDFs, compiler logs, a JSON report, and page images from `build/` for review, including available diagnostics after a failure. Check the page images for layout changes; automated checks do not cover every visual detail. When changing build settings, keep `latexmkrc`, the editor configuration, the Dockerfile, and these instructions aligned.
 
-```bash
-make output/cv.pdf
-make output/research-statement.pdf
-```
-
-Or run `latexmk` directly from a document directory:
-
-```bash
-cd cv && latexmk
-```
-
-Compiled PDFs are written to `output/`.
-
-## Clean
-
-[**Source Sans 3**](https://github.com/adobe-fonts/source-sans) is a set of OpenType fonts that have been designed to work well in user interface (UI) environments.
-
 ## License
 
-The CV is built on the [Awesome CV](https://github.com/posquit0/Awesome-CV) template, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The original [Awesome CV](https://github.com/posquit0/Awesome-CV) template is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The document content is personal and not for reuse without permission.

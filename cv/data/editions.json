@@ -1,0 +1,211 @@
+{
+  "9873b4f8-b113-4eef-9e2a-9696aa695d5b": {
+    "key": "MinDLO",
+    "titlezh": "面向全波形反演的扩散模型解耦潜空间优化"
+  },
+  "b1dbf591-6c07-4016-9539-ccad0d3845f3": {
+    "key": "Zhou2024",
+    "titlezh": "用松弛神经网络捕捉激波"
+  },
+  "576e039b-72a9-45e6-afe6-46f4d94f7492": {
+    "key": "RTAPNN2025",
+    "titlezh": "用 RT-APNN 求解灰辐射输运方程",
+    "fields": {
+      "note": "Online September 2026",
+      "notezh": "2026 年 9 月在线发表"
+    }
+  },
+  "c84fe6f7-e56b-4aa7-8eb8-d3b265f8662b": {
+    "key": "Wu2025",
+    "titlezh": "基于奇偶分解的多尺度灰辐射输运方程渐近保持神经网络",
+    "fields": {
+      "title": "Asymptotic-Preserving Neural Networks Based on Even-Odd Decomposition for Multiscale Gray Radiative Transfer Equations",
+      "year": "2027",
+      "volume": "8",
+      "number": "1",
+      "pages": "13--35",
+      "note": "Online May 2026",
+      "notezh": "2026 年 5 月在线发表"
+    }
+  },
+  "9e940c07-a813-4198-910e-eebc28675dba": {
+    "key": "DEEPRTE2026",
+    "titlezh": "DeepRTE：基于注意力机制的辐射输运预训练神经网络",
+    "fields": {
+      "volume": "449",
+      "pages": "118556"
+    }
+  },
+  "e25f1255-eca2-467d-bff5-77ceeeb5b51c": {
+    "key": "USDLFWI2026",
+    "titlezh": "求解波动方程反问题的深度学习方法",
+    "fields": {
+      "year": "2026",
+      "volume": "7",
+      "number": "1",
+      "pages": "29--61"
+    }
+  },
+  "4c05e12d-e56d-4cff-89cc-dbbbcc0bfd46": {
+    "key": "SRRTD2025",
+    "titlezh": "从刺激响应数据辨识微生物直游与翻滚运动的控制方程"
+  },
+  "e05fc805-656f-49bf-9999-1e655aef5bd7": {
+    "key": "APRFM2025",
+    "titlezh": "基于微宏分解的多尺度辐射输运方程渐近保持随机特征方法"
+  },
+  "e7b0ddfc-5bf4-4d91-9d64-82e2aaa81e43": {
+    "key": "ODEDPS2025",
+    "titlezh": "ODE-DPS：用常微分方程实现偏微分方程线性反问题的扩散后验采样"
+  },
+  "66b0f0a0-ce7a-4552-9caa-fb05c80bb53a": {
+    "key": "BINO2025",
+    "titlezh": "基于神经算子的贝叶斯反演（BINO）及其在次扩散正反问题中的应用"
+  },
+  "1c621cf2-cc78-4b2b-bc13-1e8c4868a35a": {
+    "key": "fPINNs2024",
+    "titlezh": "Laplace-fPINNs：用拉普拉斯变换与物理信息神经网络求解时间分数阶方程正反问题"
+  },
+  "7ccff08f-3a88-4b30-aab2-84a6fd23861b": {
+    "key": "APNN-VPFP2024",
+    "titlezh": "强场极限下多尺度 Vlasov–Poisson–Fokker–Planck 系统的渐近保持神经网络"
+  },
+  "53a8e452-4709-499f-9efd-44f357d68258": {
+    "key": "APNN2024",
+    "titlezh": "多尺度动理学方程的渐近保持神经网络"
+  },
+  "7db6a4f5-a551-4709-b724-06e31a41930a": {
+    "key": "APCON2024",
+    "titlezh": "用渐近保持卷积 DeepONet 刻画多尺度线性输运方程的扩散行为"
+  },
+  "0f2ccbef-7c70-4a5c-8e50-9fa302608033": {
+    "key": "APNN2023",
+    "titlezh": "多尺度含时线性输运方程的渐近保持神经网络"
+  },
+  "3df96e41-f2c3-4689-ae3f-7c697d02e456": {
+    "key": "Luo2022",
+    "titlezh": "线性频率原则动力学的精确计算及其推广"
+  },
+  "a5db1303-c6d0-47e6-b7c2-19cc4f00350b": {
+    "key": "Zhang2022",
+    "titlezh": "基于神经网络代理模型估计高超声速稀薄流中圆柱表面的热流密度"
+  },
+  "4dbdddd2-e14e-4e4d-894f-de86b5f8e972": {
+    "key": "MODNET2022",
+    "titlezh": "MOD-Net：基于模型、算子与数据的偏微分方程机器学习求解方法"
+  },
+  "a7d2330e-89bb-44a5-9db8-641647467dac": {
+    "key": "PD21",
+    "titlezh": "无限宽极限下双层 ReLU 神经网络的相图",
+    "fields": {
+      "number": "71",
+      "url": "https://www.jmlr.org/papers/v22/20-1123.html"
+    }
+  },
+  "fac935e7-d24b-4f1a-ad27-c0152ef9bda5": {
+    "key": "LFPPHY",
+    "titlezh": "用线性频率原则模型解释神经网络为何未出现过拟合"
+  },
+  "0959bff4-6f23-44c8-ab97-9825b3149c37": {
+    "key": "Luo2021",
+    "titlezh": "一般深度神经网络的频率原则理论"
+  },
+  "91a21d1d-882f-4d15-a653-20d314cc144f": {
+    "key": "FP1",
+    "titlezh": "频率原则：从傅里叶分析理解深度神经网络"
+  },
+  "85348b78-36e5-4677-90f6-c30893603ee2": {
+    "key": "Han21983",
+    "titlezh": "基于机器学习的动理学方程一致精确流体模型"
+  },
+  "740c784d-ddc5-4949-9644-85d3dfeb391c": {
+    "key": "HU2019119",
+    "titlezh": "非弹性玻尔兹曼碰撞算子的快速谱方法及其在加热颗粒气体中的应用"
+  },
+  "f7d99ade-cc82-4ba0-a3d0-f5ff63584516": {
+    "key": "Jin2018",
+    "titlezh": "非光滑随机系数双曲方程的离散随机伽辽金方法"
+  },
+  "5ef9d0de-baa7-4017-a675-de5caf0046fc": {
+    "key": "Jin2017",
+    "titlezh": "扩散尺度下线性输运方程随机伽辽金法的一致谱收敛性与微宏分解渐近保持方法"
+  },
+  "8424618b-9d0c-4d78-bb18-dabbbfde601a": {
+    "key": "Liu2017",
+    "titlezh": "含 Caputo 导数的守恒律方程的显式与隐式 TVD 格式"
+  },
+  "280cfd67-577b-4c0e-b52a-a9a8c44cbeb6": {
+    "key": "MA2017144",
+    "titlezh": "含矢势半经典薛定谔方程的改进半拉格朗日分步谱方法及其 NUFFT 实现"
+  },
+  "257298f9-c10d-4b32-9716-097bcc89bfef": {
+    "key": "Zhou2027",
+    "titlezh": "超越预测：从傅里叶神经算子中提取预条件结构",
+    "fields": {
+      "booktitle": "International Conference on Learning Representations",
+      "eventtitle": "ICLR"
+    }
+  },
+  "7452f12c-22ab-46c7-aa4c-2471c72ba6ae": {
+    "key": "pmlr-v190-luo22a",
+    "titlezh": "线性频率原则模型中衰减速率关于频率的上界",
+    "fields": {
+      "title": "An Upper Limit of Decaying Rate with Respect to Frequency in Linear Frequency Principle Model",
+      "url": "https://proceedings.mlr.press/v190/luo22a.html"
+    }
+  },
+  "ba05d7dc-69af-45b6-8303-b8becaadfd59": {
+    "key": "FP3",
+    "titlezh": "深度神经网络中由初始化引起的一类泛化误差",
+    "fields": {
+      "booktitle": "Proceedings of the First Mathematical and Scientific Machine Learning Conference",
+      "url": "https://proceedings.mlr.press/v107/zhang20a.html"
+    }
+  },
+  "9b395c92-961d-419d-a010-42ae52007676": {
+    "key": "Carrillo2021",
+    "titlezh": "颗粒物质动理学理论新进展：分析与数值方法",
+    "fields": {
+      "title": "Recent Development in Kinetic Theory of Granular Materials: Analysis and Numerical Methods",
+      "booktitle": "Trails in Kinetic Theory: Foundational Aspects and Numerical Methods",
+      "publisher": "Springer",
+      "editor": "Giacomo Albi and Sara Merino-Aceituno and Alessia Nota and Mattia Zanella"
+    }
+  },
+  "54dbbc54-bdad-4695-957a-57880b450abc": {
+    "key": "Wang2026",
+    "titlezh": "利用薛定谔化从 CT 图像计算质子剂量的量子算法"
+  },
+  "b6a9481b-7377-4940-a62b-de258c4eb3a5": {
+    "key": "JiangPB2026",
+    "titlezh": "PB-Flow：基于空间近端控制的流模型局部图像编辑与背景保持"
+  },
+  "edac11b5-1f29-4007-bc0d-7fd6a8a78694": {
+    "key": "PengCFG2026",
+    "titlezh": "流匹配中的无分类器引导：非自治势、过冲与后验均值控制"
+  },
+  "4e7e32a3-be2a-4109-abdb-dc2a8fea4f7a": {
+    "key": "JiangGeometry2026",
+    "titlezh": "基于曲率自适应管状邻域校正的几何感知扩散引导"
+  },
+  "7231230f-1c0f-4b68-a19b-1c96068f8efb": {
+    "key": "MinPhysics2026",
+    "titlezh": "面向全波形反演的物理状态引导扩散采样"
+  },
+  "054eaa87-e671-4930-8a4b-0777d3a07d63": {
+    "key": "JiangCFG2026",
+    "titlezh": "基于分布信息的无分类器引导方法"
+  },
+  "b43fe6f7-e56b-4aa7-8eb8-d3b265f8662b": {
+    "key": "Peng2026",
+    "titlezh": "面向全波形反演的稳健物理引导扩散方法"
+  },
+  "0959bff4-6f23-44c8-ab97-9825b3149c38": {
+    "key": "Wang2023",
+    "titlezh": "带记忆项微分方程的数值稳定性"
+  },
+  "8c877f5f-c94f-4718-98b4-e4bebdc4e70f": {
+    "key": "FP2",
+    "titlezh": "揭示双层神经网络频率原则中的隐式偏置"
+  }
+}

@@ -1,50 +1,82 @@
-%-------------------------------------------------------------------------------
-%	SECTION TITLE
-%-------------------------------------------------------------------------------
-\cvsection{Positions}
+% The orbit uses the same parametric surface as the website's DeepRTE view.
+\noindent
+\begin{minipage}[c]{\dimexpr\linewidth-125bp\relax}
+  \raggedright
+  \ifdefined\ChineseCV
+    {\bfseries\sizeat{34}{40}马征}\hspace{15pt}%
+    \raisebox{2pt}{\wordmark\sizeat{20.5}{24}Zheng Ma}\par
+    \vspace{15pt}
+    {\display\sizeat{13.2}{18}上海交通大学数学科学学院\dotsep 副教授\par}
+    \vspace{14pt}
+  \else
+    {\wordmark\sizeat{33}{38}Zheng Ma}\hspace{14pt}%
+    \raisebox{2pt}{\han\sizeat{17}{20}马征}\par
+    \vspace{10pt}
+    {\sizeat{12.7}{16.3}{\display\sizeat{13.1}{16.3}Associate Professor}\dotsep
+      School of Mathematical Sciences\\Shanghai Jiao Tong University\par}
+    \vspace{8pt}
+  \fi
+  {\display\sizeat{9.25}{12}\color{soft}%
+    \external{mailto:\directlua{tex.sprint(cvdata.email)}}{\directlua{tex.sprint(cvdata.email)}}\hspace{10pt}%
+    \external{\site}{zheng-homepage.netlify.app}\hspace{10pt}%
+    \external{\directlua{tex.sprint(cvdata.github)}}{\directlua{tex.sprint(cvdata.github:sub(9))}}\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{111bp}
+  \href{\site}{\orbit}
+\end{minipage}\par
 
-
-%-------------------------------------------------------------------------------
-%	CONTENT
-%-------------------------------------------------------------------------------
-\begin{cventries}
-
-%---------------------------------------------------------
-  \cventry
-    {Tenure-track Associate Professor of Mathematics} % Job title
-    {Shanghai Jiao Tong University} % Organization
-    {Shanghai, China} % Location
-    {Sep. 2020 -- Present} % Date(s)
-    {
-      \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Joint with Institute of Natural Sciences}
-      \end{cvitems}
-    }
-
-
-%---------------------------------------------------------
-  \cventry
-    {Golomb Visiting Assistant Professor of Mathematics} % Job title
-    {Purdue University} % Organization
-    {West Lafayette, USA} % Location
-    {Aug. 2017 -- Jul. 2020} % Date(s)
-    {
-      \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Mentor: Jingwei Hu}
-      \end{cvitems}
-    }
-
-%---------------------------------------------------------
-  \cventry
-    {Visiting Scholar of Mathematics Department} % Job title
-    {University of Wisconsin Madison} % Organization
-    {Madison, USA} % Location
-    {Feb. 2015 -- Dec. 2015} % Date(s)
-    {
-      \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Collaborator: Shi Jin}
-      \end{cvitems}
-    }
-
-%---------------------------------------------------------
-\end{cventries}
+\renewcommand{\headinggap}{\edition{\local{19pt}{25pt}}{\local{21pt}{26pt}}}
+\cvheading[\external{\site/research}{\local{Research projects}{项目详情}}]{\local{Research interests}{研究方向}}
+\par\addvspace{8pt}
+{\stix\sizeat{\local{12.8}{11.6}}{16.5}\balanced\directlua{cvdata.intro()}\par}
+% Set the text for each topic once. The longest paragraph controls the
+% shared baseline for the publication links in both languages.
+\newsavebox{\firsttopic}
+\newsavebox{\secondtopic}
+\newsavebox{\thirdtopic}
+\newlength{\topicwidth}
+\newlength{\topicdepth}
+\setlength{\topicwidth}{\dimexpr(\linewidth-34pt)/3\relax}
+\newcommand{\topicbox}[1]{\ifcase#1\firsttopic\or\secondtopic\or\thirdtopic\fi}
+\newcommand{\acceptednote}{{\sizeat{8.1}{10}\local{\kern2pt(accepted)}{（已录用）}}}
+\newcommand{\topic}[5]{%
+  \sbox{\topicbox{#1}}{%
+    \begin{minipage}[t]{\topicwidth}
+      \raggedright
+      {\color{#2}\hypertarget{topic.#1}{\seal{#1}{27}}\par}
+      \vspace{\local{4pt}{6pt}}
+      {\display\local{\sizeat{10.6}{14}}{\headhan\sizeat{11.9}{16}}#3\par}%
+      \vspace{\local{5.5pt}{6.5pt}}
+      {\color{bodyink}\local{\sizeat{11}{13.6}}{\sizeat{10.05}{17.5}}%
+        \pretolerance=10000\hyphenpenalty=10000\exhyphenpenalty=10000
+        #5\par}%
+    \end{minipage}}%
+  \ifdim\dp\topicbox{#1}>\topicdepth\setlength{\topicdepth}{\dp\topicbox{#1}}\fi
+  \expandafter\def\csname topicrefs#1\endcsname{%
+    \colorlet{refink}{#2}\def\refsize{8.95}\def\dotsep{\kern2.8pt{\color{soft}·}\kern2.8pt}#4}}
+\directlua{cvdata.topics()}
+\newcommand{\showtopic}[1]{%
+  \begin{minipage}[t]{\topicwidth}
+    \raggedright
+    \raisebox{0pt}[\height][\topicdepth]{\usebox{\topicbox{#1}}}\par
+    \vspace{\local{8pt}{10pt}}\nointerlineskip
+    \hbox to \linewidth{\rule{0pt}{9pt}\csname topicrefs#1\endcsname\hfil}%
+  \end{minipage}}
+\par\addvspace{\local{4pt}{12pt}}
+\noindent\showtopic{0}\hfill\showtopic{1}\hfill\showtopic{2}\par
+\cvheading{\edition{\local{Academic appointments}{学术经历}}{\local{Appointments and education}{学术与教育经历}}}
+\record{\local{Sep 2020–present}{2020.09 至今}}{%
+  \local{\textbf{Associate Professor}\dotsep Shanghai Jiao Tong University
+    \detail{Joint appointment with the Institute of Natural Sciences}}
+    {\textbf{副教授}\dotsep 上海交通大学数学科学学院
+    \detail{上海交通大学自然科学研究院（联合聘任）}}}
+\record{\local{Aug 2017–Jul 2020}{2017.08–2020.07}}{%
+  \local{\textbf{Golomb Visiting Assistant Professor}\dotsep Purdue University
+    \edition{\detail{Department of Mathematics\dotsep Mentored by Jingwei Hu}}{}}
+    {\textbf{Golomb 访问助理教授}\dotsep 美国普渡大学数学系
+    \edition{\detail{合作导师\quad 胡婧玮（Jingwei Hu）}}{}}}
+\record{\local{Feb–Dec 2015}{2015.02–2015.12}}{%
+  \local{\textbf{Visiting Scholar}\dotsep University of Wisconsin–Madison
+    \edition{\detail{Department of Mathematics\dotsep Collaborated with Shi Jin}}{}}
+    {\textbf{访问学者}\dotsep 美国威斯康星大学麦迪逊分校数学系
+    \edition{\detail{与金石教授合作研究}}{}}}

@@ -1,0 +1,145 @@
+\ProvidesPackage{academic}[2026/12/25 Bilingual academic CV]
+\RequirePackage[margin=19mm,top=16mm,bottom=20mm,footskip=10mm]{geometry}
+\RequirePackage{fontspec,xcolor,fancyhdr}
+\RequirePackage[unicode,hidelinks,pdfdisplaydoctitle,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={\local{Zheng Ma — \edition{Curriculum Vitae}{Short CV}}{马征 · \edition{学术简历}{学术简历精选版}}},
+  pdfauthor={\local{Zheng Ma (马征)}{马征 (Zheng Ma)}},
+  pdfsubject={\local{Computational Mathematics, Shanghai Jiao Tong University}{上海交通大学数学科学学院 · 计算数学}},
+  pdflang={\local{en}{zh-CN}}}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,
+  BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\semiserif{LibertinusSerif-Semibold.otf}
+\newfontfamily\stix{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,
+  BoldFont=*-SemiBold,ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic]
+\newfontfamily\paperface{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold]
+\newfontfamily\grotesk{SpaceGrotesk-Medium.ttf}[Path=fonts/,LetterSpace=-2]
+\newfontfamily\mono{JetBrainsMono-Regular.ttf}[Path=fonts/]
+\newfontfamily\wordmark{Wordmark.ttf}[Path=fonts/]
+\ifdefined\ChineseCV
+  % Keep en dashes, English apostrophes and separators in the Latin face.
+  \ltjsetparameter{jacharrange={-9}}
+  \newcommand{\ifnotocjk}[2]{%
+    \IfFontExistsTF{Noto Serif CJK SC}{\IfFontExistsTF{Noto Sans CJK SC}{#1}{#2}}{#2}}
+  \ifnotocjk{%
+    \setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold,ItalicFont=Noto Serif CJK SC]
+    \setCJKfamilyfont{cvhei}{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+    \setCJKfamilyfont{cvhead}{Noto Sans CJK SC Bold}
+    \newcommand{\han}{\CJKfamily{cvhei}}
+    \newcommand{\headhan}{\CJKfamily{cvhead}}
+  }{%
+    \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+    \setCJKfamilyfont{cvhei}{FandolHei-Regular.otf}
+    \newcommand{\han}{\CJKfamily{cvhei}}
+    \newcommand{\headhan}{\han}}
+  \newcommand{\display}{\grotesk\han}
+\else
+  \newcommand{\display}{\grotesk}
+  \IfFontExistsTF{Noto Sans CJK SC}{\newfontfamily\han{Noto Sans CJK SC}}%
+    {\newfontfamily\han{FandolHei-Regular.otf}}
+\fi
+\definecolor{ink}{HTML}{141521}
+\definecolor{soft}{HTML}{515564}
+\definecolor{bodyink}{HTML}{292B38}
+\definecolor{originalink}{HTML}{333C51}
+\definecolor{hair}{HTML}{C7C9D4}
+\colorlet{divider}{hair!70}
+\definecolor{journalink}{HTML}{2C3042}
+\definecolor{accent}{HTML}{593CB8}
+\colorlet{refink}{accent}
+\newcommand{\refsize}{9.7}
+\definecolor{teal}{HTML}{00776E}
+\definecolor{blue}{HTML}{2B5CCF}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{12pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\frenchspacing
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.4pt}
+\renewcommand{\footrule}{\color{hair}\hrule height \footrulewidth}
+\renewcommand{\footruleskip}{7pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\labeltext}[1]{{\mono\sizeat{8.5}{11}\color{soft}#1}}
+% Keep short labels visually connected to their code across a wide column.
+\newsavebox{\codetext}
+\newsavebox{\codeid}
+\newcommand{\withcode}[2]{%
+  \if\relax\detokenize{#2}\relax #1%
+  \else
+    \sbox{\codetext}{#1}\sbox{\codeid}{\labeltext{#2}}%
+    \ifdim\dimexpr\wd\codetext+\wd\codeid+24pt\relax<\linewidth
+      \usebox{\codetext}\kern8pt{\color{hair!55}\leaders\hrule height 3.35pt depth -3pt\hfill}\kern8pt
+    \else
+      \parbox[t]{\dimexpr\linewidth-\wd\codeid-16pt\relax}{\raggedright #1}\hfill
+    \fi
+    \usebox{\codeid}%
+  \fi}
+\newcommand{\dotsep}{\enspace{\color{soft}·}\enspace}
+\newcommand{\padded}[1]{\ifnum#1<10 0\fi#1}
+% Use the same destinations in the PDF outline and the running footer.
+\newcommand{\cvpart}[2]{\clearpage\def\currentpart{#1}\pdfbookmark[0]{#2}{#1}}
+\newcommand{\navitem}[2]{%
+  \begingroup\def\targetpart{#1}%
+    \ifx\currentpart\targetpart
+      \color{accent}\settowidth{\dimen@}{#2}%
+      \rlap{\raisebox{\dimexpr\footruleskip+8.5pt\relax}[0pt][0pt]{\rule{\dimen@}{1.5pt}}}%
+    \fi
+    \hyperlink{#1.0}{#2}%
+  \endgroup}
+\fancyfoot[L]{\display\sizeat{9.3}{12}\color{ink}\hyperlink{profile.0}{%
+  \raisebox{-2pt}{\seal{3}{11}}\hspace{5pt}%
+  \local{Zheng Ma}{马征}\dotsep\color{soft}\local{\edition{CV}{Short CV}}{\edition{学术简历}{简历精选}}}}
+\fancyfoot[C]{\display\sizeat{8.9}{12}\color{soft}%
+  \navitem{profile}{\local{Profile}{个人简介}}\hspace{15pt}%
+  \ifdefined\ShortCV
+    \navitem{publications}{\local{Papers \& grants}{论文与项目}}%
+  \else
+    \navitem{publications}{\local{Publications}{学术成果}}\hspace{15pt}%
+    \navitem{research}{\local{Grants \& talks}{项目与报告}}\hspace{15pt}%
+    \navitem{education}{\local{Teaching}{教学与服务}}%
+  \fi}
+\fancyfoot[R]{\display\sizeat{8.9}{12}\color{soft}\revision\hspace{18pt}%
+  \mono\sizeat{9.1}{12}\color{ink}\padded{\thepage}\color{soft}\enspace/\enspace\padded{\PreviousTotalPages}}
+\directlua{cvseal = dofile("seal.lua"); cvorbit = dofile("orbit.lua")}
+\newcommand{\orbit}{\hbox{\pdfextension literal{\directlua{cvorbit(111,82)}}%
+  \rule{0pt}{82bp}\kern111bp}}
+\newcommand{\seal}[2]{\hbox{\pdfextension literal{\directlua{cvseal(#1,#2)}}\rule{0pt}{#2bp}\kern#2bp}}
+\newcommand{\arrowmark}{\nobreak\hspace{.3em}\raisebox{.09em}{\color{accent}%
+  \pdfextension literal{q .7 w 0 0 m 5.5 5.5 l .4 5.5 m 5.5 5.5 l 5.5 .4 l S Q}\kern6bp}}
+\newcommand{\external}[2]{\href{#1}{#2\arrowmark}}
+\newcommand{\paperlabel}[2]{%
+  \edef\@currentHref{publication.#2.2}\def\@currentlabel{#1}\label{paper:#2}}
+\newcommand{\paperref}[2]{%
+  {\display\sizeat{\refsize}{12}\color{refink}\hyperref[paper:#1]{#2}}}
+% Finite stretch lets TeX balance long titles without hyphenating technical terms.
+\newcommand{\balanced}{%
+  \rightskip=0pt plus .44\linewidth
+  \parfillskip=0pt plus .20\linewidth
+  \pretolerance=10000 \hyphenpenalty=10000 \exhyphenpenalty=10000}
+\newcommand{\headinggap}{21pt}
+% The rule grows between the title and its optional resource link.
+\newcommand{\sectionrule}{\hskip 11pt{\color{hair}\leaders\hrule height 5.6pt depth -5.12pt\hfill}}
+\newcommand{\cvheading}[2][]{%
+  \par\addvspace{\headinggap}\phantomsection\addcontentsline{toc}{section}{#2}%
+  \noindent\hbox to\linewidth{\display\sizeat{\local{17.5}{15.4}}{20}%
+    {\local{}{\headhan}#2}\sectionrule
+    \if\relax\detokenize{#1}\relax\else
+      \kern11pt{\sizeat{9.8}{12}\color{soft}#1}%
+    \fi}\par\nobreak\vspace{3pt}}
+\newcommand{\subgap}{14pt}
+\newcommand{\subheading}[1]{\par\addvspace{\subgap}%
+  {\display\sizeat{\local{12.2}{11.7}}{15}\color{accent}#1\par}\nobreak\vspace{2pt}}
+\newcommand{\detail}[1]{\par{\color{soft}\local{\sizeat{10.9}{13.8}}{\sizeat{10.3}{15}}#1\par}}
+\newcommand{\datefield}[1]{{\mono\local{}{\han}\sizeat{9}{11}\color{soft}#1}}
+% Aligned, unbreakable records. The left column can widen for teaching terms.
+\newlength{\datewidth}
+\AtBeginDocument{\setlength{\datewidth}{.22\textwidth}}
+\newcommand{\record}[3][9pt]{%
+  \par\addvspace{#1}\noindent
+  \makebox[\datewidth][l]{\datefield{#2}}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\datewidth\relax}
+    \raggedright\local{\sizeat{11.6}{14.2}}{\sizeat{11}{16.5}}#3\par
+  \end{minipage}\par}

@@ -1,0 +1,143 @@
+[
+  [
+    {
+      "period": [
+        "Spring 2026",
+        "2026 春季"
+      ],
+      "name": [
+        "Numerical Analysis",
+        "数值分析"
+      ],
+      "code": "",
+      "slides": "numerical-analysis"
+    },
+    {
+      "period": [
+        "Spring 2026",
+        "2026 春季"
+      ],
+      "name": [
+        "AI Fundamentals (A)",
+        "人工智能基础（A）"
+      ],
+      "code": "MATH 1116"
+    },
+    {
+      "period": [
+        "Fall 2025–present",
+        "2025 秋季至今"
+      ],
+      "name": [
+        "Hands-on Deep Learning (Python)",
+        "动手学深度学习（Python）"
+      ],
+      "code": "MATH 2806",
+      "slides": "deep-learning-ai"
+    },
+    {
+      "period": [
+        "Spring 2025",
+        "2025 春季"
+      ],
+      "name": [
+        "Introduction to AI",
+        "人工智能导论"
+      ],
+      "code": "MATH 1804"
+    },
+    {
+      "period": [
+        "Spring 2025",
+        "2025 春季"
+      ],
+      "name": [
+        "Seminar II",
+        "研讨课 II"
+      ],
+      "code": ""
+    },
+    {
+      "period": [
+        "Spring 2021–2025",
+        "2021–2025 春季"
+      ],
+      "name": [
+        "Scientific Computing",
+        "科学计算"
+      ],
+      "code": "MATH 2802"
+    }
+  ],
+  [
+    {
+      "period": [
+        "Fall 2021–2025",
+        "2021–2025 秋季"
+      ],
+      "name": [
+        "Computational Methods",
+        "计算方法"
+      ],
+      "code": "MATH 6004",
+      "slides": "computational-methods"
+    },
+    {
+      "period": [
+        "Fall 2023–2024",
+        "2023–2024 秋季"
+      ],
+      "name": [
+        "High-Performance Computing for PDEs",
+        "微分方程的高性能计算"
+      ],
+      "code": ""
+    },
+    {
+      "period": [
+        "Spring 2024",
+        "2024 春季"
+      ],
+      "name": [
+        "Computable Modeling of Scientific Problems",
+        "科学问题的可计算建模"
+      ],
+      "code": ""
+    },
+    {
+      "period": [
+        "Spring 2021",
+        "2021 春季"
+      ],
+      "name": [
+        "Numerical Methods for PDEs",
+        "微分方程数值解法"
+      ],
+      "code": ""
+    }
+  ],
+  [
+    {
+      "period": [
+        "Fall 2019",
+        "2019 秋季"
+      ],
+      "name": [
+        "Differential Equations and Partial Differential Equations for Engineering and the Sciences",
+        "理工科常微分方程与偏微分方程"
+      ],
+      "code": "MA 303"
+    },
+    {
+      "period": [
+        "Fall 2017–Spring 2019",
+        "2017 秋季至 2019 春季"
+      ],
+      "name": [
+        "Ordinary Differential Equations",
+        "常微分方程"
+      ],
+      "code": "MA 266"
+    }
+  ]
+]

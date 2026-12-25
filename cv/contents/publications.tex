@@ -1,75 +1,113 @@
-%-------------------------------------------------------------------------------
-%  SECTION TITLE
-%-------------------------------------------------------------------------------
-\cvsection{Publications}
+\newcommand{\journalname}[1]{{\color{journalink}\stix\itshape #1}}
+% The Chinese edition adds a reading title while retaining the published citation.
+\newsavebox{\citationline}
+\newcommand{\compactcitation}[2]{%
+  \sbox{\citationline}{#1\dotsep #2}%
+  \ifdim\wd\citationline>\linewidth
+    #1\par #2\par
+  \else
+    \leavevmode\unhbox\citationline\par
+  \fi}
+% Mark works curated for the homepage. The shape also
+% distinguishes them in grayscale. Leave all identifiers at the same x position.
+\newcommand{\selectedmark}{\raisebox{.03em}{\color{accent}%
+  \pdfextension literal{q 0 2.8 m 2.8 5.6 l 5.6 2.8 l 2.8 0 l h f Q}\kern5.6bp}}
+\newcommand{\selectedlegend}{\selectedmark\hspace{4pt}\local{Selected work}{代表作}}
+\newcommand{\ordinarylabel}[1]{\color{soft}#1}
+\newcommand{\selectedlabel}[1]{\color{accent}#1\hspace{4pt}\selectedmark}
+\newcommand{\topiclabel}[3]{\color{#2}%
+  \rlap{\raisebox{-21pt}[0pt][0pt]{\hyperlink{topic.#1}{\seal{#1}{16}}}}#3}
+% Center the small Latin labels on the taller Chinese glyphs.
+\newcommand{\paperaside}[1]{\raisebox{\local{0pt}{\edition{.75pt}{.9pt}}}{#1}}
+\newcommand{\paperaccess}[2]{%
+  \paperaside{\normalfont\grotesk\sizeat{8.8}{10}\color{soft}\external{#1}{#2}}}
+% Use one face for the published title in both editions. Free the first
+% line to end earlier when a technical phrase belongs on the second.
+\newcommand{\englishtitlefont}{%
+  \paperface\balanced
+  \rightskip=0pt plus .58\linewidth
+  \parfillskip=0pt plus .08\linewidth
+  \ifdefined\ChineseCV
+    \sizeat{10}{\edition{11.7}{12.2}}%
+    \spaceskip=.223em plus .04em minus .045em
+  \else
+    \bfseries\sizeat{10.95}{\edition{13.25}{13.7}}%
+    \spaceskip=.24em plus .045em minus .05em
+  \fi}
+% In the Chinese title line, pair bold Song with STIX Two Text Semibold
+% for acronyms and equation names. Keep CJK spacing local to this line.
+\newcommand{\chinesetitlefont}{%
+  \stix\bfseries\sizeat{\edition{10.75}{11.15}}{13.8}%
+  \ltjsetparameter{kanjiskip=0.024em,xkanjiskip=0.22em}}
+\newsavebox{\accessbox}
+\newsavebox{\titlelastline}
+% Append the resource link after the last title line. This keeps a wrapped
+% title contiguous in the reading order and leaves the link flush right.
+\newcommand{\papertitle}[3]{%
+  \sbox{\accessbox}{#3}%
+  \ifdim\wd\accessbox>0pt
+    \begingroup
+      \hsize=\dimexpr\linewidth-\wd\accessbox-10pt\relax
+      \noindent\href{#1}{#2}\par
+      \setbox\titlelastline=\lastbox
+      \nointerlineskip\hbox to \linewidth{\unhbox\titlelastline\hfill\usebox{\accessbox}}%
+    \endgroup
+  \else
+    \href{#1}{#2}\par
+  \fi}
+% Give the transition between years a little more room than a normal entry.
+\newif\ifnewyear
+\newcommand{\paperskip}{%
+  \par\ifnewyear
+    \vspace{\dimexpr\papergap/2+1.5pt\relax}%
+    {\color{divider}\hrule height .45pt}%
+    \nobreak\vspace{\dimexpr\papergap/2+2pt\relax}%
+    \newyearfalse
+  \else
+    \addvspace{\papergap}%
+  \fi}
+\newlength{\paperindent}
+\setlength{\paperindent}{33pt}
+\newcommand{\paper}[9]{%
+  \paperskip
+  \makebox[\paperindent][l]{%
+    \raisebox{15pt}[0pt][0pt]{\pdfbookmark[2]{#1 \local{#3}{#7}}{publication.#6}}%
+    \paperlabel{#1}{#6}\paperaside{\mono\sizeat{8.8}{11}#8{\href{#2}{#1}}}}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\paperindent\relax}
+    \raggedright
+    \ifdefined\ChineseCV
+      {\chinesetitlefont\papertitle{#2}{#7}{#9}}\vspace{\edition{1.25pt}{1.8pt}}
+      {\englishtitlefont\color{originalink}\href{#2}{#3}\par}
+      {\sizeat{\edition{9.6}{9.7}}{\edition{11.4}{11.8}}\color{soft}\compactcitation{#4}{#5}}
+    \else
+      {\englishtitlefont\papertitle{#2}{#3}{#9}}\vspace{\edition{1pt}{1.4pt}}
+      {\sizeat{\edition{10.2}{10.5}}{\edition{12.1}{12.8}}\color{soft}#4\par #5\par}
+    \fi
+  \end{minipage}\par}
+\newcommand{\papergap}{\local{6.9pt}{4.8pt}}
+\newcommand{\journals}[1]{%
+  \cvheading[\selectedlegend\hspace{17pt}\external{\site/publications}{\local{Publication archive}{论文目录}}]%
+    {\local{Journal articles}{期刊论文}%
+     \texorpdfstring{\hspace{10pt}{\sizeat{10.5}{13}\color{soft}#1}}{ (#1)}}}
+\ifdefined\ShortCV
+\renewcommand{\papergap}{\local{14.4pt}{12.6pt}}
+\cvheading[\external{\site/publications}{\local{All publications}{全部成果}}]{\local{Selected publications}{代表性论文}}
+\directlua{printpapers("short")}
+\else
+\journals{\local{2024–present}{2024 年至今}}
+\directlua{printpapers("article", 2024)}
 
-%-------------------------------------------------------------------------------
-%  SUBSECTION TITLE
-%-------------------------------------------------------------------------------
+\clearpage
+\renewcommand{\papergap}{\local{4.85pt}{6.05pt}}
+\journals{2017–2023}
+\directlua{printpapers("article", nil, 2023)}
 
-\cvsubsection{Preprints}
-
-\begin{refsection}
-  \nocite{Peng2026}
-  \nocite{Wu2025}
-  \nocite{Zhou2024}
-  \nocite{Wang2023}
-  \nocite{FP2}
-  \newrefcontext[sorting=ydnt]
-  \printbibliography[heading=none]
-\end{refsection}
-
-\cvsubsection{Journal Articles}
-
-\begin{refsection}
-  \nocite{DEEPRTE2026}
-  \nocite{USDLFWI2026}
-  \nocite{APRFM2025}
-  \nocite{RTAPNN2025}
-  \nocite{ODEDPS2025}
-  \nocite{SRRTD2025}
-  \nocite{BINO2025}
-  \nocite{APCON2024}
-  \nocite{APNN2024}
-  \nocite{APNN-VPFP2024}
-  \nocite{fPINNs2024}
-  \nocite{APNN2023}
-  \nocite{MODNET2022}
-  \nocite{Zhang2022}
-  \nocite{Luo2022}
-  \nocite{Luo2021}
-  \nocite{PD21}
-  \nocite{LFPPHY}
-  \nocite{FP1}
-  \nocite{Han21983}
-  \nocite{HU2019119}
-  \nocite{Jin2018}
-  \nocite{Jin2017}
-  \nocite{Liu2017}
-  \nocite{MA2017144}
-  \newrefcontext[sorting=ydnt]
-  \printbibliography[heading=none]
-\end{refsection}
-
-%-------------------------------------------------------------------------------
-%  SUBSECTION TITLE
-%-------------------------------------------------------------------------------
-\cvsubsection{Conference Proceedings}
-
-\begin{refsection}
-  \nocite{pmlr-v190-luo22a}
-  \nocite{FP3}
-  \newrefcontext[sorting=ydnt]
-  \printbibliography[heading=none]
-\end{refsection}
-
-%-------------------------------------------------------------------------------
-%  SUBSECTION TITLE
-%-------------------------------------------------------------------------------
-\cvsubsection{Book Chapters}
-
-\begin{refsection}
-  \nocite{Carrillo2021}
-  \newrefcontext[sorting=ydnt]
-  \printbibliography[heading=none]
-\end{refsection}
+\clearpage
+\renewcommand{\papergap}{\local{9pt}{7.2pt}}
+\cvheading{\local{Conference papers}{会议论文}}
+\directlua{printpapers("inproceedings")}
+\cvheading{\local{Book chapter}{专著章节}}
+\directlua{printpapers("incollection")}
+\cvheading[\selectedlegend]{\local{Preprints}{预印本}}
+\directlua{printpapers("unpublished")}
+\fi

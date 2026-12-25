@@ -1,111 +1,49 @@
-% Awesome CV LaTeX Template for CV/Resume
-%
-% This template has been downloaded from:
-% https://github.com/posquit0/Awesome-CV
-%
-% Author:
-% Claud D. Park <posquit0.bj@gmail.com>
-% http://www.posquit0.com
-%
-% Template license:
-% CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
-%
+% Run "make" at the repository root or compile each entry twice with LuaLaTeX.
+\documentclass[11pt,a4paper]{article}
+\ifdefined\ShortCV
+  \newcommand{\edition}[2]{#2}
+\else
+  \newcommand{\edition}[2]{#1}
+\fi
+\ifdefined\ChineseCV
+  \newcommand{\local}[2]{#2}
+  \usepackage[scheme=plain,heading=false,fontset=none]{ctex}
+\else
+  \newcommand{\local}[2]{#1}
+\fi
+\usepackage{academic}
+\newcommand{\revision}{\local{December 2026}{2026 年 12 月}}
+\newcommand{\homepage}{https://zheng-homepage.netlify.app}
+\newcommand{\site}{\homepage\local{}{/zh}}
+\directlua{cvdata = dofile("data.lua"); printpapers = dofile("publications.lua")}
 
-%-------------------------------------------------------------------------------
-% CONFIGURATIONS
-% Build from the repository root with: latexmk examples/cv.tex
-%-------------------------------------------------------------------------------
-% A4 paper size by default, use 'letterpaper' for US letter
-\documentclass[11pt, a4paper]{awesome-cv}
-
-% Configure page margins with geometry
-\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
-
-% Color for highlights
-% Awesome Colors: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink,
-% awesome-orange, awesome-nephritis, awesome-concrete, awesome-darknight
-\colorlet{awesome}{awesome-red}
-% Uncomment if you would like to specify your own color
-% \definecolor{awesome}{HTML}{CA63A8}
-
-% Colors for text
-% Uncomment if you would like to specify your own color
-% \definecolor{darktext}{HTML}{414141}
-% \definecolor{text}{HTML}{333333}
-% \definecolor{graytext}{HTML}{5D5D5D}
-% \definecolor{lighttext}{HTML}{999999}
-% \definecolor{sectiondivider}{HTML}{5D5D5D}
-
-% Set false if you don't want to highlight section with awesome color
-\setbool{acvSectionColorHighlight}{true}
-
-% If you would like to change the social information separator from
-% a pipe (|) to something else
-\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
-
-%-------------------------------------------------------------------------------
-%  PERSONAL INFORMATION
-%  Comment any of the lines below if they are not required
-%-------------------------------------------------------------------------------
-% Available options: circle|rectangle,edge/noedge,left/right
-% \photo{./examples/profile.png}
-\name{Zheng}{Ma}
-\position{Tenure-track Associate Professor of Mathematcs}
-\address{800 Dongchuan RD Shanghai, Minhang District
-Shanghai 200240, China}
-
-\mobile{(+86) 13167197986}
-\email{zhengma@sjtu.edu.cn}
-\homepage{https://zheng-home.netlify.app}
-\github{mazhengcn}
-% \linkedin{posquit0}
-% \gitlab{gitlab-id}
-% \stackoverflow{SO-id}{SO-name}
-% \twitter{@twit}
-% \x{x-id}
-% \skype{skype-id}
-% \reddit{reddit-id}
-% \medium{medium-id}
-% \kaggle{kaggle-id}
-% \hackerrank{hackerrank-id}
-% \telegram{telegram-username}
-% \googlescholar{googlescholar-id}{name-to-display}
-%% \firstname and \lastname will be used
-% \googlescholar{googlescholar-id}{}
-% \extrainfo{extra information}
-
-% \quote{``Be the change that you want to see in the world."}
-
-%-------------------------------------------------------------------------------
-%  BIBLIOGRAPHY
-%-------------------------------------------------------------------------------
-\addbibresource{publications.bib}
-
-%-------------------------------------------------------------------------------
 \begin{document}
+\color{ink}
+\raggedright
+\cvpart{profile}{\local{Zheng Ma}{马征}}
+\input{contents/experience}
+\input{contents/education}
+\input{contents/honors}
 
-% Print the header with above personal information
-% Give optional argument to change alignment(C: center, L: left, R: right)
-\makecvheader
+\ifdefined\ShortCV
+  \input{contents/service}
+\fi
+\renewcommand{\headinggap}{\edition{19pt}{25pt}}
+\cvpart{publications}{\edition{\local{Publications}{学术成果}}{\local{Selected work}{代表性成果}}}
+\input{contents/publications}
 
-% Print the footer with 3 arguments(<left>, <center>, <right>)
-% Leave any of these blank if they are not needed
-\makecvfooter
-{\today}
-{Zheng Ma~~~·~~~Curriculum Vitae}
-{\thepage}
+\ifdefined\ShortCV
+  \input{contents/grants}
+\else
+  \cvpart{research}{\local{Grants, software and talks}{科研项目、软件与学术报告}}
+  \input{contents/grants}
+  \input{contents/presentation}
 
-%-------------------------------------------------------------------------------
-%  CV/RESUME CONTENT
-%  Each section is imported separately, open each file in turn to modify content
-%-------------------------------------------------------------------------------
-\input{contents/experience.tex}
-\input{contents/education.tex}
-\input{contents/students.tex}
-\input{contents/extracurricular.tex}
-\input{contents/grants.tex}
-\input{contents/honors.tex}
-\input{contents/publications.tex}
-
-%-------------------------------------------------------------------------------
+  \cvpart{education}{\local{Teaching, supervision and service}{教学、人才培养与学术服务}}
+  \renewcommand{\headinggap}{\local{18pt}{22pt}}
+  \renewcommand{\subgap}{\local{10pt}{12pt}}
+  \input{contents/extracurricular}
+  \input{contents/students}
+  \input{contents/service}
+\fi
 \end{document}

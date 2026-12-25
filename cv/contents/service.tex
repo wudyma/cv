@@ -1,0 +1,6 @@
+\cvheading{\local{Academic service}{学术服务}}
+\newcommand{\service}[4]{%
+  \record[6pt]{#1}{%
+    \local{\textbf{#2}\dotsep #3}{#3\dotsep \textbf{#2}}%
+    \if\relax\detokenize{#4}\relax\else\detail{#4}\fi}}
+\directlua{cvdata.service()}

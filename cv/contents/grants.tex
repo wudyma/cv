@@ -1,78 +1,25 @@
-%-------------------------------------------------------------------------------
-%  SECTION TITLE
-%-------------------------------------------------------------------------------
-\cvsection{Grants}
+\cvheading{\edition{\local{Research grants}{科研项目}}{\local{Grants as principal investigator}{主持科研项目}}}
+\setlength{\datewidth}{.18\linewidth}
+\newcommand{\pirole}{\local{Principal investigator}{主持}}
+\newcommand{\corole}{\local{Co-investigator}{参与}}
+\newcommand{\grant}[5]{%
+  \record[\edition{\local{7.6pt}{12pt}}{10pt}]{#1}{%
+    {\local{\balanced\semiserif\sizeat{11.2}{14.2}}{\han}#2\par}%
+    \detail{\withcode{\textbf{#3}\dotsep #4}{#5}}}}
+\directlua{cvdata.grants()}
 
-%-------------------------------------------------------------------------------
-%  SUBSECTION TITLE
-%-------------------------------------------------------------------------------
-\cvsubsection{National Natural Science Foundation of China}
-
-%-------------------------------------------------------------------------------
-%  CONTENT
-%-------------------------------------------------------------------------------
-\begin{cventries}
-
-  %---------------------------------------------------------
-  \cventry
-  {Co-Investigator, Key Program (No.~12531016)} % position
-  {Uncertainty Quantification and Computation for Large-scale Interacting Particle Systems} % title
-  {} % location
-  {2026--2030} % date
-  {} % description
-
-  %---------------------------------------------------------
-  \cventry
-  {Principal Investigator, Major Research Plan Cultivation Project (No.~92270120)} % position
-  {Fast Solving of Radiative Transfer Equations using Machine Learning Methods} % title
-  {} % location
-  {2023--2025} % date
-  {} % description
-
-  %---------------------------------------------------------
-  \cventry
-  {Principal Investigator, Young Scientists Fund (No.~12201401)} % position
-  {Asymptotic-Preserving Neural Networks for Multi-scale Kinetic Equations} % title
-  {} % location
-  {2023--2025} % date
-  {} % description
-
-  %---------------------------------------------------------
-  \cventry
-  {Co-Investigator, Key Program (No.~12031013)} % position
-  {Computational Methods and Theory for Uncertainty Quantification of Multi-scale Kinetic Equations} % title
-  {} % location
-  {2021--2025} % date
-  {} % description
-
-  %---------------------------------------------------------
-\end{cventries}
-
-%-------------------------------------------------------------------------------
-%  SUBSECTION TITLE
-%-------------------------------------------------------------------------------
-\cvsubsection{Other Grants}
-
-%-------------------------------------------------------------------------------
-%  CONTENT
-%-------------------------------------------------------------------------------
-\begin{cventries}
-
-  %---------------------------------------------------------
-  \cventry
-  {Principal Investigator, IAPCM Lab Key Project (No.~HX02023-60)} % position
-  {Machine Learning-based Modeling and Computational Methods for ICF Numerical Simulation} % title
-  {} % location
-  {2023--present} % date
-  {} % description
-
-  %---------------------------------------------------------
-  \cventry
-  {Principal Investigator, IAPCM Computational Physics Lab Collaboration Project (No.~HX02021-18)} % position
-  {Machine Learning for Solving Transport Equations} % title
-  {} % location
-  {2021--2023} % date
-  {} % description
-
-  %---------------------------------------------------------
-\end{cventries}
+\cvheading[\external{\site/software}{\local{Project page}{项目主页}}]{\local{Research software and data}{科研软件与数据}}
+\record{\paperref{DEEPRTE2026}{DeepRTE}}{%
+  \local{A JAX neural operator based on Green’s functions predicts the radiation field for new
+    light sources without solving the steady transport equation again.}
+    {用 JAX 实现的稳态辐射输运神经算子，注意力机制源自格林函数表示。\\改变入射光源后，可直接预测新的辐射场，无需重新求解输运方程。}
+  \ifdefined\ShortCV
+    \detail{\local{During pretraining, multi-head attention learns how each localized beam contributes to the radiation field throughout the medium.}
+      {预训练数据包括局部入射光束及其对应的辐射场。\\多头注意力机制刻画每束入射光对介质内部各处辐射场的贡献。}}
+  \fi
+  \par\vspace{5pt}
+  {\display\sizeat{10}{13}%
+   \external{\directlua{tex.sprint(cvdata.software.Code)}}{\local{Source code}{源代码}}\quad
+   \external{\directlua{tex.sprint(cvdata.software.Models)}}{\local{Pretrained models}{预训练模型}}\quad
+   \external{\directlua{tex.sprint(cvdata.software.Dataset)}}{\local{Dataset}{数据集}}\quad
+   \external{\directlua{tex.sprint(cvdata.software.Guide)}}{\local{User guide}{使用指南}}\par}}
