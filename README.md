@@ -62,6 +62,8 @@ verification tools, editor setup and manual statement builds.
 
 ## Attribution
 
-The [archived Awesome CV files](legacy/awesome-cv/) retain the original
-[class license](LICENCE) and [template license](https://creativecommons.org/licenses/by-sa/4.0/).
+Earlier versions used [Awesome CV](https://github.com/posquit0/Awesome-CV).
+The [original class and examples](https://github.com/wudyma/cv/tree/bebce56becaca210a1ff48deb5cfe1a206e2f9f6/legacy/awesome-cv)
+remain in the Git history under the [class license](LICENCE) and
+[template license](https://creativecommons.org/licenses/by-sa/4.0/).
 Please obtain permission before reusing personal document content.

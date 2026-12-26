@@ -27,7 +27,6 @@
 ### Build output ###
 aux/
 main.pdf
-main.synctex.gz
 /cv/main-zh.pdf
 /cv/short.pdf
 /cv/short-zh.pdf

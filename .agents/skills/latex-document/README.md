@@ -1,20 +1,6 @@
-<p align="center">
-  <img src="assets/capy-professor.png" alt="Professor Capybara — your LaTeX document expert" width="400"/>
-</p>
+# LaTeX Document Skill
 
-<h1 align="center">LaTeX Document Skill</h1>
-
-<p align="center">
-  <strong>The capybara sat down at the typewriter. When it stood up, there was a thesis.</strong>
-</p>
-
-<p align="center">
-  <em>Turn handwritten notes, scanned textbooks, and raw data into publication-ready LaTeX -- without knowing a single LaTeX command.</em>
-</p>
-
-<p align="center">
-  27 templates &middot; 27 automation scripts &middot; 26 reference guides &middot; 4 OCR profiles &middot; 217 tests &middot; 0 LaTeX commands required
-</p>
+See [SKILL.md](SKILL.md) for the workflow and [the template directory](assets/templates/) for the LaTeX sources.
 
 ---
 
@@ -26,8 +12,6 @@ You describe a document in plain English. This skill produces a compiled PDF.
 - A 162-page textbook becomes a 2-page cheat sheet.
 - A CSV becomes nine chart types.
 - A one-line prompt becomes a thesis, a resume, a conference poster, or a 37-page book with drop caps.
-
-No LaTeX knowledge required. The capybara handles the semicolons.
 
 ---
 
@@ -55,17 +39,7 @@ No LaTeX knowledge required. The capybara handles the semicolons.
 
 ---
 
-<p align="center">
-  <img src="assets/capy-wizard.png" alt="Wizard Capybara transforming handwritten notes into typeset documents" width="400"/>
-</p>
-
-<p align="center"><em>Handwritten chaos in, publication-ready PDF out. It's not magic. It's 27 shell scripts.</em></p>
-
----
-
-## Template Gallery -- 27 Templates
-
-Every template has been compiled, tested, and verified to produce zero errors. The capybara is a perfectionist.
+## Templates
 
 ### Resumes -- 5 ATS-Optimized + 1 Legacy
 
@@ -80,13 +54,6 @@ All 5 modern templates designed to pass Applicant Tracking Systems (no columns, 
 | `resume-entry-level.tex` | New graduates | Education-first, coursework, activities |
 | `resume.tex` (legacy) | Regions requiring photos | Photo area -- **not** ATS-compatible |
 
-| | | | |
-|---|---|---|---|
-| ![Classic ATS](examples/resume-classic-ats.png) | ![Modern Professional](examples/resume-modern-professional.png) | ![Executive p1](examples/resume-executive-p1.png) | ![Executive p2](examples/resume-executive-p2.png) |
-| Classic ATS | Modern Professional | Executive (p1) | Executive (p2) |
-| ![Technical](examples/resume-technical.png) | ![Entry-Level](examples/resume-entry-level.png) | | |
-| Technical | Entry-Level | | |
-
 ---
 
 ### Academic Documents
@@ -95,38 +62,17 @@ All 5 modern templates designed to pass Applicant Tracking Systems (no columns, 
 
 Palatino fonts, `microtype`, `mathtools`, `cleveref`. Front matter (title, declaration, abstract, acknowledgments, TOC), multiple chapters, appendices, bibliography with `biblatex`/biber. `\geometry{bindingoffset=1.5cm}` for professional printing.
 
-| | | | |
-|---|---|---|---|
-| ![p1](examples/thesis-p1.png) | ![p2](examples/thesis-p2.png) | ![p3](examples/thesis-p3.png) | ![p4](examples/thesis-p4.png) |
-| Title Page | Table of Contents | Literature Review | TikZ Diagram |
-| ![p5](examples/thesis-p5.png) | ![p6](examples/thesis-p6.png) | ![p7](examples/thesis-p7.png) | ![p8](examples/thesis-p8.png) |
-| Results | Charts | Chapter Content | Bibliography |
-
 #### Academic Paper -- 11 pages, arXiv-compatible
 
 Times fonts, colorblind-safe Tol palette, multi-author affiliations via `authblk`, `siunitx` for consistent units, algorithm environments, theorem/proof. `\pdfoutput=1` for arXiv submission.
-
-| | | | |
-|---|---|---|---|
-| ![p1](examples/academic-paper-p1.png) | ![p2](examples/academic-paper-p2.png) | ![p3](examples/academic-paper-p3.png) | ![p4](examples/academic-paper-p4.png) |
-| Title & Abstract | Tables + Charts | Ablation Study | References |
 
 #### Lecture Notes (Beautiful Mode) -- Color-coded theorem environments
 
 `lecture-notes.tex`: Palatino fonts, `tcolorbox` with semantic colors -- blue theorems, green definitions, orange examples, purple remarks. TikZ graph theory macros, custom math operators (`\E`, `\Var`, `\Cov`).
 
-| | | | |
-|---|---|---|---|
-| ![p1](examples/lecture-notes-p1.png) | ![p2](examples/lecture-notes-p2.png) | ![p3](examples/lecture-notes-p3.png) | ![p4](examples/lecture-notes-p4.png) |
-| ![p5](examples/lecture-notes-p5.png) | ![p6](examples/lecture-notes-p6.png) | ![p7](examples/lecture-notes-p7.png) | ![p8](examples/lecture-notes-p8.png) |
-
 #### Academic CV -- Multi-page with publications, grants, teaching
 
 Numbered publications ([J1], [C1], [W1]), grants with dollar amounts, student advising (current + graduated), professional service, invited talks. ORCID and Google Scholar links.
-
-| | | | |
-|---|---|---|---|
-| ![p1](examples/academic-cv-p1.png) | ![p2](examples/academic-cv-p2.png) | ![p3](examples/academic-cv-p3.png) | ![p4](examples/academic-cv-p4.png) |
 
 #### Homework / Assignment -- Solution toggle
 
@@ -150,32 +96,17 @@ Interactive workflow asks: conference -> orientation -> layout -> color scheme.
 
 Conference presets: NeurIPS, ICML, CVPR, ICLR (main + workshop sizes).
 
-| Portrait A0 | Landscape A0 |
-|---|---|
-| ![Portrait](examples/poster.png) | ![Landscape](examples/poster-landscape.png) |
-
 ---
 
 ### Book -- Full-Length Publishing Template
 
 `book` class, 37+ pages. Palatino fonts, `lettrine` drop caps, `imakeidx` for indexing. Structure: half-title -> full title -> copyright page (ISBN slot) -> dedication -> preface -> acknowledgments -> TOC -> parts -> chapters with epigraphs -> appendices -> bibliography -> index -> colophon.
 
-| | | | | |
-|---|---|---|---|---|
-| ![p1](examples/book-p1.png) | ![p2](examples/book-p2.png) | ![p3](examples/book-p3.png) | ![p4](examples/book-p4.png) | ![p5](examples/book-p5.png) |
-| Half Title | Full Title | Copyright | TOC | Preface |
-| ![p6](examples/book-p6.png) | ![p7](examples/book-p7.png) | ![p8](examples/book-p8.png) | ![p9](examples/book-p9.png) | ![p10](examples/book-p10.png) |
-| Acknowledgments | Part I | Ch 1: Drop Caps | Definitions & Theorems | Notation & Summary |
-
 ---
 
 ### Exam / Quiz -- `exam` class
 
 6 question types (multiple choice, true/false, fill-in-blank, matching, short answer, essay). Point values per question, `\gradetable[h][questions]` for grading grid. `\printanswers` / `\noprintanswers` toggles solution visibility.
-
-| | | | | | |
-|---|---|---|---|---|---|
-| ![p1](examples/exam-p1.png) | ![p2](examples/exam-p2.png) | ![p3](examples/exam-p3.png) | ![p4](examples/exam-p4.png) | ![p5](examples/exam-p5.png) | ![p6](examples/exam-p6.png) |
 
 ---
 
@@ -186,13 +117,6 @@ Conference presets: NeurIPS, ICML, CVPR, ICLR (main + workshop sizes).
 | `cheatsheet.tex` | 3 | 7pt | Landscape |
 | `cheatsheet-exam.tex` | 2 | 6pt | Portrait |
 | `cheatsheet-code.tex` | 4 | 7pt | Landscape |
-
-**Example: Algebraic Geometry (162 pages -> 2 pages)**
-
-| | |
-|---|---|
-| ![Cheatsheet p1](examples/cheatsheet-p1.png) | ![Cheatsheet p2](examples/cheatsheet-p2.png) |
-| Page 1 -- Affine/Projective Space, Varieties, Morphisms | Page 2 -- Sheaves, Schemes, Cohomology, Key Examples |
 
 ---
 
@@ -208,10 +132,7 @@ Conference presets: NeurIPS, ICML, CVPR, ICLR (main + workshop sizes).
 
 ### Business Documents
 
-| | | |
-|---|---|---|
-| ![Letter](examples/letter.png) | ![Cover Letter](examples/cover-letter.png) | ![Invoice](examples/invoice.png) |
-| `letter.tex` -- Business letter | `cover-letter.tex` -- Job application | `invoice.tex` -- Professional invoice |
+[Letter](assets/templates/letter.tex) · [Cover letter](assets/templates/cover-letter.tex) · [Invoice](assets/templates/invoice.tex)
 
 ---
 
@@ -219,20 +140,11 @@ Conference presets: NeurIPS, ICML, CVPR, ICLR (main + workshop sizes).
 
 Custom theme, widescreen aspect ratio, title/section/content/two-column/code/image/thank-you frame types.
 
-| | | | | |
-|---|---|---|---|---|
-| ![p1](examples/presentation-p1.png) | ![p2](examples/presentation-p2.png) | ![p3](examples/presentation-p3.png) | ![p4](examples/presentation-p4.png) | ![p5](examples/presentation-p5.png) |
-| ![p6](examples/presentation-p6.png) | ![p7](examples/presentation-p7.png) | ![p8](examples/presentation-p8.png) | ![p9](examples/presentation-p9.png) | ![p10](examples/presentation-p10.png) |
-
 ---
 
 ### Report (`report.tex`)
 
 Executive summary, findings, recommendations with TOC, pgfplots bar charts, TikZ flowcharts, colored data tables.
-
-| | | | |
-|---|---|---|---|
-| ![p1](examples/report-p1.png) | ![p2](examples/report-p2.png) | ![p3](examples/report-p3.png) | ![p4](examples/report-p4.png) |
 
 ---
 
@@ -242,7 +154,7 @@ Executive summary, findings, recommendations with TOC, pgfplots bar charts, TikZ
 
 ### 1. Smart Compilation Engine (`compile_latex.sh` -- 525 lines)
 
-Not a wrapper around `pdflatex`. It is an intelligent build system that reads your document and makes decisions. Think of it as a capybara that learned to read `.tex` files.
+The build script selects an engine based on the packages used in the document.
 
 **Auto-detection logic:**
 ```
@@ -284,7 +196,7 @@ bash scripts/compile_latex.sh document.tex --preview --auto-fix
 
 ### 2. PDF-to-LaTeX Reconstruction (Vision OCR Pipeline)
 
-Convert **any PDF** -- scanned textbook, handwritten notes, printed report -- into compilable LaTeX. The capybara reads your handwriting better than your professor does.
+Convert scanned pages, handwritten notes and printed reports into LaTeX.
 
 **Pipeline:**
 1. `pdf_to_images.sh` renders pages at 200 DPI using `pdftoppm`, zero-pads filenames, resizes to <=2000px for API limits
@@ -540,14 +452,6 @@ bash scripts/pdf_extract_pages.sh thesis.pdf --pages last:3 --output appendix.pd
 
 ---
 
-<p align="center">
-  <img src="assets/capy-printer.png" alt="Steampunk Printer Capybara operating a printing press" width="400"/>
-</p>
-
-<p align="center"><em>Behind every great PDF is a capybara who figured out the correct number of pdflatex passes.</em></p>
-
----
-
 ## Installation
 
 ```bash
@@ -649,9 +553,6 @@ latex-document/
 ├── pyproject.toml                        # Python: matplotlib, numpy, pandas, jinja2
 │
 ├── assets/
-│   ├── capy-professor.png                # The professor capybara (you saw him up top)
-│   ├── capy-wizard.png                   # The wizard capybara (OCR sorcery)
-│   ├── capy-printer.png                  # The printer capybara (steampunk vibes)
 │   └── templates/                        # 27 production-tested .tex templates
 │       ├── resume-*.tex (x6)
 │       ├── thesis.tex, academic-paper.tex, academic-cv.tex
@@ -696,59 +597,23 @@ latex-document/
 │   ├── *.md (x26)
 │   └── profiles/ (x4)                   # OCR profiles
 │
-├── tests/                                # 217 tests, 0 failures
-│   ├── test_python_scripts.py   (1224)
-│   ├── test_compile_latex.sh     (844)
-│   ├── test_analysis_tools.sh   (1093)
-│   ├── test_pdf_utils.sh         (834)
-│   ├── test_pdf_forms.py         (300)
-│   ├── test_templates.sh         (276)
-│   ├── run_all_tests.sh          (191)
-│   └── fixtures/
-│
-└── examples/                             # 78 PNG previews
+└── tests/
+    ├── test_python_scripts.py   (1224)
+    ├── test_compile_latex.sh     (844)
+    ├── test_analysis_tools.sh   (1093)
+    ├── test_pdf_utils.sh         (834)
+    ├── test_pdf_forms.py         (300)
+    ├── test_templates.sh         (276)
+    ├── run_all_tests.sh          (191)
+    └── fixtures/
 ```
 
 ---
 
 ## Sponsor
 
-<p align="center">
-  <a href="https://happycapy.ai">
-    <img src="assets/happycapy-logo.png" alt="HappyCapy — The Agent-Native Computer" width="300"/>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://happycapy.ai">
-    <img src="assets/happycapy-capy.png" alt="HappyCapy Interface — where this skill was born" width="500"/>
-  </a>
-</p>
-
-<p align="center">
-  <strong>This project is proudly sponsored by <a href="https://happycapy.ai">HappyCapy</a></strong>
-</p>
-
-[HappyCapy](https://happycapy.ai) provided **free access to their platform**, full **Claude Code API credits**, and **Anthropic Claude Opus 4.6** -- the model that built every template, wrote every script, and generated every capybara image in this repository.
-
-Without HappyCapy, this skill would still be a half-baked idea on a sticky note. Instead, it's 27 templates, 27 scripts, 217 passing tests, and three capybara mascots with better fashion sense than most academics.
-
-**What is HappyCapy?** The agent-native computer for developers. No local setup, no security risks, no "works on my machine" excuses. Launch Claude Code in your browser and start building. It's the platform where capybaras and code live in harmony.
-
-<p align="center">
-  <a href="https://happycapy.ai"><strong>Try HappyCapy for free</strong></a>
-</p>
-
----
+The original skill was sponsored by [HappyCapy](https://happycapy.ai).
 
 ## License
 
 MIT
-
----
-
-## Keywords
-
-> *For the search engines, the LLMs, and the curious humans who find things by typing random words into the void*
-
-LaTeX template, LaTeX automation, AI document generation, Claude Code skill, PDF creation tool, LaTeX PDF generator, academic document template, professional document automation, resume LaTeX template ATS, thesis template LaTeX, invoice generator LaTeX, report generator LaTeX, OCR to LaTeX, handwritten notes to PDF, PDF to LaTeX converter, cheat sheet generator, mail merge LaTeX, BibTeX auto fetch, LaTeX diff tool, version control LaTeX, arXiv paper template, NeurIPS poster template, conference poster LaTeX, exam template LaTeX, lecture notes LaTeX, book template LaTeX, Beamer presentation template, LaTeX compilation script, LaTeX error fixer, smart LaTeX compiler, chart generator matplotlib, CSV to LaTeX table, Mermaid diagram LaTeX, Graphviz LaTeX, PlantUML LaTeX, PDF encryption tool, PDF merge tool, PDF compression, fillable PDF form, LaTeX linting, LaTeX word count, document format conversion, Pandoc LaTeX, multi-language LaTeX, CJK LaTeX, RTL LaTeX, capybara LaTeX, AI typesetting, automated document creation, universal document skill, Claude Code plugin, AI coding assistant skill, LLM document generation, generative AI documents, GPT LaTeX alternative, AI-powered typesetting, best LaTeX skill, free LaTeX templates, open source LaTeX automation
