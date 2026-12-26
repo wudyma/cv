@@ -8,18 +8,18 @@ const db = resolve(home, "lib/db")
 const root = "https://zheng-homepage.netlify.app"
 const read = (file: string) => readFileSync(file, "utf8")
 const json = (file: string) => JSON.parse(read(file))
-const snapshot = "cv/data/site.json"
+const snapshot = "data/site.json"
 const current = existsSync(snapshot) ? json(snapshot) : {}
 const site = existsSync(db + "/publications.json")
 if (!site && (process.env.HOMEPAGE_DIR || process.argv.includes("--require-site")))
   throw new Error("Set HOMEPAGE_DIR to the homepage checkout.")
 if (!site) {
-  assert(current.students && existsSync("cv/publications.bib"), "Missing offline data")
+  assert(current.students && existsSync("data/publications.bib"), "Missing offline data")
   console.log("Using the included homepage snapshot.")
   process.exit(0)
 }
 
-const data = json("cv/data/editions.json")
+const data = json("data/editions.json")
 const papers = json(db + "/publications.json")
 const ids = new Set(papers.map(p => p.id))
 assert.equal(ids.size, papers.length, "Duplicate paper ID")
@@ -48,7 +48,7 @@ const resources = projects.match(/export const deepRteResources = (\[[\s\S]*?\n\
 assert(topics && resources, "Check researchTopics and deepRteResources in lib/projects.ts")
 const research = Bun.JSON5.parse(topics[1])
 const areas: Record<string, { name: [string, string], mark: number }> = {}
-for (const {area} of json("cv/data/academic.json").topics) {
+for (const {area} of json("data/academic.json").topics) {
   const topic = research[area]
   assert(topic?.name.length === 2 && [0,1,2].includes(topic.mark), "Check topic " + area)
   areas[area] = { name: topic.name, mark: topic.mark }
@@ -81,8 +81,8 @@ const shared = {
   email, github, areas, software,
   students: students.map(({ name, nameZh, type, status, period, position }) =>
     ({ name, nameZh, type, status, period, position })),
-  talks: slides("talks", json("cv/data/talks.json").flatMap(g => g.venues.map(v => v.slides)).filter(Boolean)),
-  teachings: slides("teachings", [...json("cv/data/teaching.json").flat().map(r => r.slides).filter(Boolean), "ai4pde"])
+  talks: slides("talks", json("data/talks.json").flatMap(g => g.venues.map(v => v.slides)).filter(Boolean)),
+  teachings: slides("teachings", [...json("data/teaching.json").flat().map(r => r.slides).filter(Boolean), "ai4pde"])
 }
 
 const keys = new Set()
@@ -114,7 +114,7 @@ const records = papers.map(p => {
     pdfurl: p["pdf-link"]?.startsWith("/papers/") ? root + p["pdf-link"] : undefined,
     ...info?.fields,
   }
-  if (!info?.titlezh) console.warn("Add a Chinese reading title for " + key + " in cv/data/editions.json")
+  if (!info?.titlezh) console.warn("Add a Chinese reading title for " + key + " in data/editions.json")
   if (!fields.doi && !fields.eprint && !fields.url) {
     fields.url = root + "/publications/" + p.id
     fields.urlzh = root + "/zh/publications/" + p.id
@@ -132,13 +132,13 @@ const records = papers.map(p => {
     text: "@" + type + "{" + key + ",\n" + lines.join(",\n") + "\n}\n" }
 })
 const groups = ["article", "inproceedings", "incollection", "unpublished"]
-for (const topic of json("cv/data/academic.json").topics) {
+for (const topic of json("data/academic.json").topics) {
   for (const [key] of topic.links) assert(keys.has(key), "Missing research reference " + key)
 }
 records.sort((a,b) => groups.indexOf(a.type)-groups.indexOf(b.type) || b.year-a.year || a.rank-b.rank)
 const bib = "% Generated from the homepage and data/editions.json by scripts/sync.ts.\n\n" +
   records.map(r => r.text).join("\n")
-for (const [file, content] of [[snapshot, JSON.stringify(shared,null,2)+"\n"], ["cv/publications.bib",bib]]) {
+for (const [file, content] of [[snapshot, JSON.stringify(shared,null,2)+"\n"], ["data/publications.bib",bib]]) {
   if (existsSync(file) && read(file) === content) continue
   if (process.argv.includes("--check")) throw new Error("Out of date: " + file)
   writeFileSync(file,content)

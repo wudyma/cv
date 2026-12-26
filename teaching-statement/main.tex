@@ -3,7 +3,7 @@
 \newcommand{\statementname}{Teaching Statement}
 \newcommand{\shortname}{Teaching}
 \newcommand{\statementnav}{\navitem{start}{Classroom}\hspace{18pt}\navitem{mentoring}{Assessment \& mentoring}}
-\input{../cv/statement.tex}
+\input{../shared/statement.tex}
 \usepackage{tikz}
 \directlua{interpolate = dofile("interpolation.lua")}
 \newcommand{\panel}[2]{%
@@ -24,62 +24,6 @@
     \end{tikzpicture}
   \end{minipage}}
 \begin{document}
-\firstpage{Teaching through numerical experiments}
-\pagetitle[\external{\homepage/teachings}{Course materials}]{What would convince you?}
-\lead{I ask students to design a test their own code could fail. Before they run it, I want them to tell me what they expect, why they expect it and what would change their mind.}
-
-I taught differential equations at Purdue before joining Shanghai Jiao Tong University in 2020. In both numerical analysis and deep learning, I like to pause just before we run a program. That is when students with competing intuitions can explain what they expect to see and why.
-
-\topic[\resource{numerical-analysis}{Numerical Analysis}]{When every sample is right}
-In spring 2026 I used Runge's function, \(f(x)=1/(1+x^2)\), to ask how adding data could make a polynomial interpolant less accurate. Checking every interpolation node seems thorough. In exact arithmetic, that test is guaranteed to pass.
-
-\par\addvspace{4pt}
-\panel{uniform}{Equally spaced nodes}\hfill\panel{chebyshev}{Chebyshev–Lobatto nodes}\par
-\smallnote{Each polynomial (solid) has degree ten and matches the function (dashed) at eleven nodes (dots). We measure the maximum absolute error on the same grid of 10,001 equally spaced points.}
-
-I ask students to write the interpolant themselves and decide where to test it. Moving the nodes while holding the degree fixed gives us a reason to revisit the interpolation error formula. The product of distances to the nodes helps explain the oscillations near the endpoints. I then ask where they would spend one more function evaluation.
-
-\topic[\resource{computational-methods}{MATH 6004}]{What a small residual can tell us}
-In my Chinese and English sections of graduate \emph{Computational Methods}, I use two systems with the same matrix. Their right-hand sides differ in just one entry.
-\[
- A=\begin{pmatrix}1&1\\1&1.0001\end{pmatrix}, \qquad
- A\binom{1}{1}=\binom{2}{2.0001}, \qquad
- A\binom{0}{2}=\binom{2}{2.0002}.
-\]
-
-Both solutions have zero residual. Changing one input by \(10^{-4}\) still doubles the second component of the solution. A student who suspects a programming error can check the arithmetic by hand. A classmate who suspects sensitivity to the data can estimate the condition number.
-
-I welcome the disagreement. It tells me whether I need to revisit the algorithm or the conditioning of the problem. We return to this distinction when comparing sparse solvers in \emph{Scientific Computing}.
-
-\nextpage{mentoring}{Assessment and mentoring}{Teaching and supervision}{1}
-\pagetitle[\resource{deep-learning-ai}{MATH 2806}]{Learning to question a model}
-\lead{Shuffling a sequence of phone readings barely changes the scores of two classifiers. For one model I ask students for a proof. For the other I ask for a better test.}
-
-\topic[\external{\courseurl{deep-learning-ai}materials/notebooks/pytorch-09-activity-recognition.ipynb}{Lab notebook}]{An experiment with a phone sensor}
-I introduced \emph{Hands-on Deep Learning (Python)} in fall 2025 for undergraduate mathematics majors. The sixteen sessions pair mathematical discussion with labs, from checking gradients by hand to testing a PyTorch implementation of multi-head attention against a reference layer.
-
-We use six channels of phone measurements to classify human activities. We test on people whose data were held out from training, then shuffle the time samples within each window. Moving all six channels together preserves simultaneous readings. Which model should lose the most accuracy?
-
-\par\addvspace{9pt}
-{\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{0pt}%
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr}
-\display\sizeat{10.3}{12}Activity recognition & \display\sizeat{10.3}{12}Original order & \display\sizeat{10.3}{12}Shuffled & \display\sizeat{10.3}{12}Change\\[2pt]
-\noalign{\color{hair}\hrule height .48pt\vskip 4pt}
-Gated recurrent unit & 0.825 & 0.709 & \textcolor{accent}{−0.116}\\
-Self-attention with position embeddings & 0.857 & 0.854 & −0.003\\
-Self-attention without position embeddings & 0.855 & 0.855 & 0.000
-\end{tabular*}\par}
-\smallnote{Macro F1 on the same test set before and after shuffling. Each row uses a single trained model.}
-
-The last row is a linear algebra exercise. Without position information, shuffling the inputs permutes the attention outputs. Averaging those outputs removes the permutation. The middle row calls for more care. Position embeddings let the model use order, and a small change in the average score could hide a large effect on one activity. A useful next test is to compare recall for each activity.
-
-\topic{What I look for in student work}
-In \emph{Introduction to AI} and \emph{AI Fundamentals (A)}, I ask how students would check an explanation offered by an AI tool. For example, suppose it claims that a model ignores time because its score barely changed. What evidence would distinguish that claim from gains on one activity cancelling losses on another?
-
-For future projects I plan to ask for a prediction written before the run, a reproducible comparison and a proposed next test. I would give credit for identifying the assumption behind a failed prediction.
-
-\topic[\external{\homepage/people}{Research group}]{From coursework to a research question}
-I supervise six doctoral students. Two of my former students, Keke Wu and Yekun Zhu, worked with me on multiscale transport and DeepRTE. My \textlink{\paperurl{Zhou2027}}{work on preconditioning} with Wu and current student Nan Zhou suggests a project for my \resource{ai4pde}{open lectures on neural PDE solvers}.
-
-Can a network that predicts a solution poorly still accelerate an iterative solver? I would start with a small problem the student can solve exactly, then let them choose a baseline. If the network saves half the iterations but doubles the cost of each one, what have we gained? I want the student to decide what to measure next and defend that choice.
+\input{contents/classroom}
+\input{contents/mentoring}
 \end{document}

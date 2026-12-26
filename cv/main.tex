@@ -13,7 +13,6 @@
 \fi
 \usepackage{academic}
 \newcommand{\revision}{\local{December 2026}{2026 年 12 月}}
-\newcommand{\homepage}{https://zheng-homepage.netlify.app}
 \newcommand{\site}{\homepage\local{}{/zh}}
 \directlua{cvdata = dofile("data.lua"); printpapers = dofile("publications.lua")}
 
@@ -37,12 +36,12 @@
 \else
   \cvpart{research}{\local{Grants, software and talks}{科研项目、软件与学术报告}}
   \input{contents/grants}
-  \input{contents/presentation}
+  \input{contents/talks}
 
   \cvpart{education}{\local{Teaching, supervision and service}{教学、人才培养与学术服务}}
   \renewcommand{\headinggap}{\local{18pt}{22pt}}
   \renewcommand{\subgap}{\local{10pt}{12pt}}
-  \input{contents/extracurricular}
+  \input{contents/teaching}
   \input{contents/students}
   \input{contents/service}
 \fi

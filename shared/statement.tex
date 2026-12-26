@@ -1,15 +1,13 @@
 % Load this file from either statement directory. Keep the CV's own layout
 % independent of the paragraphs, math, references and page titles used here.
-\newcommand{\cvroot}{../cv/}
 \makeatletter
-\input{../cv/identity.tex}
+\input{../shared/identity.tex}
 \makeatother
 \usepackage{amsmath,unicode-math}
 \setmathfont{LibertinusMath-Regular.otf}
 \usepackage[expansion=false]{microtype}
-\newcommand{\homepage}{https://zheng-homepage.netlify.app}
 \newcommand{\revision}{December 2026}
-\directlua{statement = dofile("../cv/statement.lua")}
+\directlua{statement = dofile("../shared/statement.lua")}
 \newcommand{\contactmail}{\directlua{tex.sprint(statement.site.email)}}
 \newcommand{\courseurl}[1]{\directlua{tex.sprint(statement.site.teachings["#1"].url)}}
 \newcommand{\softwareurl}[1]{\directlua{tex.sprint(statement.site.software["#1"])}}

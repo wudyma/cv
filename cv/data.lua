@@ -1,16 +1,13 @@
 -- Keep typography in TeX and bilingual records in UTF-8 JSON.
-require("lualibs")
-local function read(name)
-  local f = assert(io.open("data/" .. name .. ".json", "r"))
-  local data = assert(utilities.json.tolua(f:read("*a")))
-  f:close()
-  return data
-end
+local records = dofile("../shared/records.lua")
+local read = records.json
 local profile, site = read("academic"), read("site")
 local lang = token.is_defined("ChineseCV") and 2 or 1
 local short = token.is_defined("ShortCV")
-local M = {entries = {}, shortlist = {}, tutorial = site.teachings.ai4pde.url,
+local M = {shortlist = {}, tutorial = site.teachings.ai4pde.url,
   email = site.email, github = site.github, software = site.software}
+
+M.entries, M.groups = records.bibliography(lang == 2)
 
 local function plain(value)
   local s = type(value) == "table" and value[lang] or value

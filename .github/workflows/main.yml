@@ -23,14 +23,14 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Build and verify the four CV editions
+      - name: Build and verify the CVs and statements
         run: make ci
 
-      - name: Upload verified CVs
+      - name: Upload verified PDFs
         uses: actions/upload-artifact@v7
         with:
           name: academic-cv
-          path: build/ci/dist/cv*.pdf
+          path: build/ci/dist/*.pdf
           if-no-files-found: error
 
       - name: Save compiler logs and page previews
@@ -39,7 +39,7 @@ jobs:
         with:
           name: cv-diagnostics
           path: |
-            build/ci/cv*/*.log
+            build/ci/*/*.log
             build/ci/preview/
           retention-days: 14
           if-no-files-found: warn

@@ -9,66 +9,64 @@ School of Mathematical Sciences, Shanghai Jiao Tong University.
 | --- | --- | --- |
 | Full CV · 6 pages | [PDF](dist/cv.pdf) · [Source](cv/main.tex) | [PDF](dist/cv-zh.pdf) · [源文件](cv/main-zh.tex) |
 | Selected CV · 2 pages | [PDF](dist/cv-short.pdf) · [Source](cv/short.tex) | [PDF](dist/cv-short-zh.pdf) · [源文件](cv/short-zh.tex) |
+| Research statement · 5 pages | [PDF](dist/research-statement.pdf) · [Source](research-statement/main.tex) | — |
+| Teaching statement · 2 pages | [PDF](dist/teaching-statement.pdf) · [Source](teaching-statement/main.tex) | — |
 
-[Research statement](dist/research-statement.pdf) · [Source](research-statement/main.tex)<br>
-[Teaching statement](dist/teaching-statement.pdf) · [Source](teaching-statement/main.tex)<br>
-[代表作](dist/papers/papers.md)
+[代表作](dist/papers/papers.md) · [Build environment](docs/build-environment.md)
 
-## Build and check
+## Build and review
 
-With Docker installed, run `make ci` to reproduce the GitHub Actions build.
-It compiles the four CVs from the included data, checks their contents and
-compares them with the published PDFs. The outputs stay in `build/ci/`.
-
-For a native build, install TeX Live with LuaLaTeX and latexmk, and the
-Noto CJK fonts. See the [build guide](docs/build-environment.md) for the
-verification tools, editor setup and manual statement builds.
+Run `make verify` to check a checkout without editing its data or published
+PDFs. It builds all six documents under `build/` and compares them with
+`dist/`. Use `make ci` for the same checks in Docker.
 
 | Command | Result |
 | --- | --- |
-| `make` | Build all four PDFs in `dist/` |
-| `make statements` | Build the English research and teaching statements in `dist/` |
-| `make cv-short-zh.pdf` | Build a single edition using its output filename |
-| `make test` or `make check-cv` | Build and check pagination, typography, bibliography, bookmarks, links and margins |
-| `make proof-cv` | Run the checks and render color and grayscale previews in `build/preview/` |
-| `make ci` | Check an isolated build against `dist/` without modifying published files |
+| `make` | Refresh all six PDFs in `dist/` |
+| `make cvs` · `make statements` | Refresh one group |
+| `make cv-short-zh.pdf` · `make research-statement.pdf` | Refresh one PDF by filename |
+| `make test` · `make proof` | Refresh and check all six PDFs, with color and grayscale previews for `proof` |
+| `make proof-cv` · `make proof-statements` | Check and preview just one group |
+| `make check-sync` | Compare the data with a local homepage checkout without writing files |
+| `make ci-offline` | Use an existing Docker image without network access |
 
-## Update the statements
+Native builds use LuaLaTeX, latexmk and Noto CJK. A nearby homepage checkout
+enables automatic data updates with Bun. Use `make SNAPSHOT=1` to keep the
+bundled data. See the [build guide](docs/build-environment.md) for dependencies,
+editor previews and CI outputs.
 
-The two statements and the CVs share [fonts, colors and navigation](cv/identity.tex).
-The [research statement](research-statement/contents/) uses citation keys from
-[publications.bib](cv/publications.bib) to list selected work on the relevant
-page with the same identifiers as the CV. The [teaching statement](teaching-statement/main.tex)
-uses the local course links and [plots the interpolation example](teaching-statement/interpolation.lua)
-directly from the two sets of nodes. Run `make statements` after updating the CV data.
+## Where to edit
 
-## Update the CVs
+| Directory | Contents |
+| --- | --- |
+| [cv/](cv/) | Full and selected bilingual entry points, CV layout and [sections](cv/contents/) |
+| [research-statement/](research-statement/contents/) | One source per page, including [machine learning for kinetic equations](research-statement/contents/kinetic-ml.tex) |
+| [teaching-statement/](teaching-statement/contents/) | Classroom and mentoring pages with a [computed interpolation figure](teaching-statement/interpolation.lua) |
+| [shared/](shared/) | [Typography and navigation](shared/identity.tex), fonts, graphics, statement layout and [publication numbering](shared/records.lua) |
+| [data/](data/) | Bilingual records, homepage snapshot and BibTeX bibliography |
+| [scripts/](scripts/) | Homepage import, PDF checks and print previews |
+| [dist/](dist/) | Published PDFs and selected papers |
 
-1. **Sync the homepage data.** With Bun and a checkout at `../homepage`,
-   `make` reads the local website data before compiling. Set `HOMEPAGE_DIR`
-   to choose a different checkout. Run
-   `bun run scripts/sync.ts --check --require-site` for a read-only comparison.
-   The [sync script](scripts/sync.ts) also reads slide metadata from adjacent
-   `talks` and `teachings` repositories when available. It writes only
-   [site.json](cv/data/site.json) and [publications.bib](cv/publications.bib)
-   in this repository. A standalone checkout uses those snapshots directly.
-2. **Review the publications.** Use homepage UUIDs in
-   [editions.json](cv/data/editions.json) for stable citation keys, Chinese
-   titles and bibliographic corrections. A diamond marks homepage selections.
-   The short editions include those papers and the works cited on page one,
-   keeping the full CV identifiers.
-3. **Edit the shared content.** [academic.json](cv/data/academic.json) holds
-   bilingual research summaries, paper links and service records. Use
-   `related` to connect a selection to a topic without adding a first-page
-   link. The other [data files](cv/data/) cover grants, courses and talks.
-   Appointments, education and awards live in [contents](cv/contents/).
-   Set the revision month in [main.tex](cv/main.tex).
-4. **Check the printed pages.** Run `make proof-cv` and inspect the previews.
-   Adjust the paper split and title styles in
-   [publications.tex](cv/contents/publications.tex). Keep technical names
-   together in [publications.lua](cv/publications.lua) to preserve the
-   original spelling in the bibliography and bookmarks. Include updated
-   snapshots and PDFs with the source changes.
+## Update the documents
+
+1. **Check the data.** `make sync` reads the local homepage at `../homepage`
+   or `HOMEPAGE_DIR`. The [importer](scripts/sync.ts) also uses slide metadata
+   from nearby `talks` and `teachings` checkouts when present. It only writes
+   [site.json](data/site.json) and [publications.bib](data/publications.bib).
+2. **Review the publications.** In [editions.json](data/editions.json), use
+   homepage UUIDs for citation keys, Chinese titles and bibliographic corrections.
+   The selected CVs include the homepage selection and first-page examples.
+   The research statement uses `\papers{...}` for each page's references.
+   Both retain the full CV's identifiers.
+3. **Edit the text.** [academic.json](data/academic.json) holds research summaries,
+   paper links and service records. Use `related` to connect a selection to a
+   topic without adding a first-page link. Other [data files](data/) cover grants,
+   courses and talks. Update the month in [cv/main.tex](cv/main.tex) or
+   [shared/statement.tex](shared/statement.tex) as appropriate.
+4. **Review the pages.** Run `make proof` and inspect `build/preview/`.
+   Adjust CV page breaks in [publications.tex](cv/contents/publications.tex)
+   and technical phrase wrapping in [publications.lua](cv/publications.lua).
+   Include refreshed snapshots and PDFs with the relevant source changes.
 
 ## Attribution
 

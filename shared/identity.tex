@@ -33,6 +33,7 @@
   \IfFontExistsTF{Noto Sans CJK SC}{\newfontfamily\han{Noto Sans CJK SC}}%
     {\newfontfamily\han{FandolHei-Regular.otf}}
 \fi
+\newcommand{\homepage}{https://zheng-homepage.netlify.app}
 \definecolor{ink}{HTML}{141521}
 \definecolor{soft}{HTML}{515564}
 \definecolor{bodyink}{HTML}{292B38}
@@ -72,7 +73,7 @@
   \endgroup}
 \fancyfoot[R]{\display\sizeat{8.9}{12}\color{soft}\revision\hspace{18pt}%
   \mono\sizeat{9.1}{12}\color{ink}\padded{\thepage}\color{soft}\enspace/\enspace\padded{\PreviousTotalPages}}
-\directlua{cvseal = dofile("\cvroot seal.lua"); cvorbit = dofile("\cvroot orbit.lua")}
+\directlua{cvseal = dofile("../shared/seal.lua"); cvorbit = dofile("../shared/orbit.lua")}
 \newcommand{\orbit}{\hbox{\pdfextension literal{\directlua{cvorbit(111,82)}}%
   \rule{0pt}{82bp}\kern111bp}}
 \newcommand{\seal}[2]{\hbox{\pdfextension literal{\directlua{cvseal(#1,#2)}}\rule{0pt}{#2bp}\kern#2bp}}

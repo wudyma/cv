@@ -1,65 +1,79 @@
 CVS := cv cv-zh cv-short cv-short-zh
-PDFS := $(addsuffix .pdf,$(CVS))
 STATEMENTS := research-statement teaching-statement
-STATEMENT_PDFS := $(addsuffix .pdf,$(STATEMENTS))
+DOCS := $(CVS) $(STATEMENTS)
+PDFS := $(addsuffix .pdf,$(DOCS))
 LATEXMK ?= latexmk
-UV := uv run --no-cache --no-project python
+UV := uv run --no-cache --no-project python -B
 IMAGE ?= zheng-cv:local
+OUT ?= dist
+CHECK := $(UV) scripts/check.py
 
-.PHONY: all $(PDFS) statements $(STATEMENT_PDFS) sync check-cv test proof-cv ci clean distclean
+.PHONY: all cvs statements $(PDFS) sync check-sync help clean distclean ci ci-offline image verify
+.PHONY: test proof check-cv proof-cv check-statements proof-statements
 
-all: $(PDFS)
+all: cvs statements
+cvs: $(addsuffix .pdf,$(CVS))
+statements: $(addsuffix .pdf,$(STATEMENTS))
 
-# Use the checked-in CV snapshot. The Lua readers also depend on JSON and
-# bibliography files that latexmk cannot always discover from the TeX log.
-statements: $(STATEMENT_PDFS)
-
-$(STATEMENT_PDFS):
-	mkdir -p dist
-	cd $(@:.pdf=) && $(LATEXMK) -norc -g -lualatex -halt-on-error -interaction=nonstopmode -outdir=../build/$(@:.pdf=) main.tex
-	cp build/$(@:.pdf=)/main.pdf dist/$@
+help:
+	@echo "make [all|cvs|statements|<name>.pdf]   Refresh PDFs in dist/"
+	@echo "make test / make proof                 Rebuild, check, optionally render previews"
+	@echo "make verify / make ci                  Check against dist/ natively or in Docker"
+	@echo "make ci-offline                        Run checks using the existing Docker image"
+	@echo "make sync / make check-sync            Update or compare local homepage data"
+	@echo "make clean / make distclean            Clear generated work under build/"
 
 sync:
-	@if command -v bun >/dev/null || test -n "$$HOMEPAGE_DIR" || test -e ../homepage/lib/db/publications.json; then \
+	@if [ "$(SNAPSHOT)" != 1 ] && { [ -n "$$HOMEPAGE_DIR" ] || [ -f ../homepage/lib/db/publications.json ]; }; then \
 		bun run scripts/sync.ts; \
 	else \
-		test -s cv/data/site.json && test -s cv/publications.bib && echo "Using the included homepage snapshot."; \
+		test -s data/site.json && test -s data/publications.bib || { echo "Missing homepage snapshot in data/" >&2; exit 1; }; \
+		echo "Using the included homepage snapshot."; \
 	fi
 
-check-cv: all
-	$(UV) scripts/check-cv.py $(if $(PUBLISHED_DIR),--compare "$(PUBLISHED_DIR)")
+check-sync:
+	bun run scripts/sync.ts --check --require-site
 
-test: check-cv
+cv.pdf:                 source := cv/main
+cv-zh.pdf:              source := cv/main-zh
+cv-short.pdf:           source := cv/short
+cv-short-zh.pdf:        source := cv/short-zh
+research-statement.pdf: source := research-statement/main
+teaching-statement.pdf: source := teaching-statement/main
 
-proof-cv: test
-	$(UV) scripts/proof-cv.py
-
-# Use the same isolated build locally and on GitHub. Only staging and build
-# directories are writable, and a checked-in PDF cannot stand in for a build.
-ci:
-	docker build --target cv --tag "$(IMAGE)" .
-	mkdir -p build/ci/dist
-	docker run --rm --network none --user "$$(id -u):$$(id -g)" \
-		--volume "$(CURDIR)/Makefile:/doc/Makefile:ro" \
-		--volume "$(CURDIR)/cv:/doc/cv:ro" \
-		--volume "$(CURDIR)/scripts:/doc/scripts:ro" \
-		--volume "$(CURDIR)/dist:/doc/published:ro" \
-		--volume "$(CURDIR)/build/ci:/doc/build" \
-		--volume "$(CURDIR)/build/ci/dist:/doc/dist" \
-		"$(IMAGE)" make proof-cv LATEXMK="latexmk -g" PUBLISHED_DIR=/doc/published
-
-cv.pdf: entry = main
-cv-zh.pdf: entry = main-zh
-cv-short.pdf: entry = short
-cv-short-zh.pdf: entry = short-zh
+# One sync before any parallel builds. Each document gets its own latexmk state.
 $(PDFS): sync
-	mkdir -p dist
-	cd cv && $(LATEXMK) -norc -lualatex -halt-on-error -interaction=nonstopmode -outdir=../build/$(@:.pdf=) $(entry).tex
-	cp build/$(@:.pdf=)/$(entry).pdf dist/$@
+	@mkdir -p "$(OUT)"
+	cd $(dir $(source)) && $(LATEXMK) -norc -lualatex -halt-on-error -interaction=nonstopmode -file-line-error \
+		-outdir=../build/$(@:.pdf=) $(notdir $(source)).tex
+	@cp build/$(@:.pdf=)/$(notdir $(source)).pdf "$(OUT)/$@"
 
-# Never remove published documents or unrelated work under build/.
+test proof: all
+check-cv proof-cv: cvs
+check-statements proof-statements: statements
+check-cv proof-cv: group := --group cv
+check-statements proof-statements: group := --group statements
+proof proof-cv proof-statements: preview := --preview
+test proof check-cv proof-cv check-statements proof-statements:
+	$(CHECK) --dir "$(OUT)" $(group) $(preview) $(if $(PUBLISHED_DIR),--compare "$(PUBLISHED_DIR)")
+
+# Read the checked-in snapshot and leave the published files untouched.
+verify:
+	$(MAKE) proof SNAPSHOT=1 OUT=build/dist PUBLISHED_DIR=dist LATEXMK="$(LATEXMK) -g"
+
+image:
+	docker build --target cv --tag "$(IMAGE)" .
+
+ci: image
+ci ci-offline:
+	mkdir -p build/ci
+	docker run --pull=never --rm --network none --user "$$(id -u):$$(id -g)" \
+		$(foreach path,Makefile .latexmkrc cv $(STATEMENTS) shared data scripts dist,--volume "$(CURDIR)/$(path):/doc/$(path):ro") \
+		--volume "$(CURDIR)/build/ci:/doc/build" "$(IMAGE)" make verify
+
+# Limit cleanup to known outputs. Keep release PDFs and manual comparisons.
 clean:
-	$(RM) -r $(addprefix build/,$(CVS) $(STATEMENTS))
+	$(RM) -r $(addprefix build/,$(DOCS)) build/dist build/preview
 
 distclean: clean
-	$(RM) -r build/ci build/preview
+	$(RM) -r build/ci

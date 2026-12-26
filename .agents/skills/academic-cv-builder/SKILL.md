@@ -10,18 +10,17 @@ Work from the repository root. Read the current build section in README.md and i
 
 ## Choose the source
 
-- For design changes start with cv/academic.sty, cv/contents/experience.tex and cv/contents/publications.tex. The wordmark is a font, the small marks use cv/seal.lua and the header curve uses cv/orbit.lua. Use the shared templates and retain selectable text.
+- For design changes start with cv/academic.sty, cv/contents/experience.tex and cv/contents/publications.tex. The wordmark is a font, the small marks use shared/seal.lua and the header curve uses shared/orbit.lua. Use the shared templates and retain selectable text.
 - cv/main.tex controls section order and revision. The other entry files select language or length. Edit an entry once in the shared content or data. The full CVs are six A4 pages and the selected CVs two unless the brief changes.
-- When editing records, check the data paths in the README. The sync script regenerates cv/publications.bib and cv/data/site.json from the local homepage when available. For a read-only comparison use `bun run scripts/sync.ts --check --require-site`. A standalone checkout can use the bundled snapshot.
+- When editing records, check the data paths in the README. The sync script regenerates data/publications.bib and data/site.json from the local homepage when available. For a read-only comparison use `make check-sync`. A standalone checkout can use the bundled snapshot.
 - When tailoring content to a specific role, consult [the academic CV guide](references/academic-cv-guide.md) selectively. Its examples illustrate structure only. Use the person's verified records, preserve author order and distinguish acceptance, online publication and issue dates. Keep Chinese reading titles alongside original titles. The short CV uses full-list identifiers and only PI grants.
 
 ## Review the rendered editions
 
-Run `make proof-cv` after a layout change. It runs the shared LuaLaTeX build and checks before rendering color and grayscale pages in build/preview/. The build refreshes the two generated data files when sibling sources exist. For offline work without sibling repositories use the same command. For checking existing output without rebuilding, run these commands from the project root.
+Run `make proof-cv` after a layout change. It runs the shared LuaLaTeX build and checks before rendering color and grayscale pages in build/preview/. The build refreshes the two generated data files when sibling sources exist. For offline work without sibling repositories use the same command. For checking existing output and compiler logs without rebuilding, run this command from the project root.
 
 ```bash
-uv run --no-cache --no-project python scripts/check-cv.py
-uv run --no-cache --no-project python scripts/proof-cv.py
+uv run --no-cache --no-project python -B scripts/check.py --group cv --preview
 ```
 
 1. Compare the two profiles at normal size. Check name and orbit balance, one-line contact details, aligned topic marks and unclipped dates.
