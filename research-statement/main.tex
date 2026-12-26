@@ -1,150 +1,22 @@
-%%==========================================================================
-%%  Research Statement — Zheng Ma
-%%==========================================================================
-\documentclass[12pt, a4paper]{article}
-
-%--- Line spacing -----------------------------------------------------------
-\usepackage{setspace}
-\setstretch{1.15}
-
-%--- Encoding & fonts (LuaLaTeX) --------------------------------------------
-\usepackage{fontspec}
-\setmainfont{TeX Gyre Pagella}[Ligatures=TeX, Numbers=Lining]   % Palatino-style, elegant humanist serif
-\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase, Ligatures=TeX]  % Helvetica-style for headings & visuals
-\setmonofont{Inconsolatazi4}[Scale=0.88]                           % Clean monospace for URLs and code
-\usepackage{microtype}
-
-%--- Page geometry ----------------------------------------------------------
-\usepackage[
-  top=2.4cm, bottom=2.4cm,
-  left=2.5cm, right=2.5cm,
-  headheight=26pt
-]{geometry}
-
-%--- Color (elegant academic theme) -----------------------------------------
-\usepackage{xcolor}
-\definecolor{accentcolor}{HTML}{1B3A6B} % Deep navy blue — prestigious academic tone
-\definecolor{linkcolor}{HTML}{1565C0}   % Classic blue for links
-\definecolor{sectionbg}{HTML}{EEF2F7}   % Light blue-tinted background
-\definecolor{rulecolor}{HTML}{B0BEC5}   % Soft steel gray for decorative rules
-
-%--- Math & Math Fonts ------------------------------------------------------
-\usepackage{amsmath, amssymb, amsthm, bm}
-\usepackage{unicode-math}
-\setmathfont{TeX Gyre Pagella Math}
-
-%--- Drawing & Tables -------------------------------------------------------
-\usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc, shadows, backgrounds}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
-\usepackage{booktabs}
-\usepackage{colortbl}
-\usepackage{tabularx}
-\usepackage{float}
-\usepackage{subcaption}
-
-%--- Headers / footers ------------------------------------------------------
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0.3pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height \headrulewidth\hfill}}
-\fancyhead[L]{\small\color{black!60}\textit{Research Statement \,---\, Zheng Ma}}
-\fancyhead[R]{\small\color{black!60}\textit{April 2026}}
-\fancyfoot[C]{\small\thepage}
-
-%--- Section titles (modern academic) ---------------------------------------
-\usepackage{titlesec}
-\titleformat{\section}
-{\large\sffamily\bfseries\color{accentcolor}} % Sans-serif + bold + crimson color
-{\thesection\enspace}
-{0em}
-{}
-\titlespacing*{\section}{0pt}{3.2ex plus 0.8ex minus 0.4ex}{0.5ex plus 0.1ex}
-
-\titleformat{\subsection}
-{\normalsize\sffamily\bfseries\color{black!90}}
-{\thesubsection\enspace}
-{0em}
-{}
-\titlespacing*{\subsection}{0pt}{2.2ex plus 0.5ex minus 0.2ex}{0.8ex}
-
-%--- Lists ------------------------------------------------------------------
-\usepackage{enumitem}
-\setlist[itemize]{leftmargin=2em, itemsep=0.3em, topsep=0.5em, parsep=0.1em}
-\setlist[enumerate]{leftmargin=2em, itemsep=0.3em, topsep=0.5em, parsep=0.1em}
-
-%--- Hyperref ---------------------------------------------------------------
-\usepackage[
-  colorlinks=true,
-  linkcolor=linkcolor,
-  citecolor=linkcolor,
-  urlcolor=linkcolor,
-  pdftitle={Research Statement --- Zheng Ma},
-  pdfauthor={Zheng Ma}
-]{hyperref}
-
-%--- Bibliography -----------------------------------------------------------
-\usepackage[
-  backend=biber,
-  style=numeric-comp,
-  sorting=none,
-  maxnames=6,
-  giveninits=true,
-  doi=false,
-  isbn=false,
-  url=false
-]{biblatex}
-\addbibresource{references.bib}
-
-%--- Typography -------------------------------------------------------------
-\setlength{\parindent}{1.8em}
-\setlength{\parskip}{0.3em plus 0.1em minus 0.1em}
-\frenchspacing
-\usepackage{parskip}
-\setlength{\parskip}{0.6em plus 0.2em}
-\setlength{\parindent}{0pt}
-\usepackage{xurl}   % allow line breaks in URLs
-
-%%==========================================================================
-%%  DOCUMENT
-%%==========================================================================
+% !TeX program = lualatex
+\documentclass[11pt,a4paper]{article}
+\newcommand{\statementname}{Research Statement}
+\newcommand{\shortname}{Research}
+\newcommand{\statementnav}{%
+  \navitem{start}{Kinetics}\hspace{11pt}%
+  \navitem{transport}{Transport}\hspace{11pt}%
+  \navitem{solvers}{Solvers}\hspace{11pt}%
+  \navitem{inversion}{Inversion}\hspace{11pt}%
+  \navitem{outlook}{Outlook}}
+\input{../cv/statement.tex}
+\newcommand{\benchrow}[4]{%
+  \noindent\makebox[116pt][l]{\paperface\sizeat{11.3}{14}#1}%
+  \makebox[295pt][l]{\color{#2}\rule[1pt]{#3pt}{5.5pt}}%
+  \hfill{\mono\sizeat{10}{13}#4}\par}
 \begin{document}
-
-%%--------------------------------------------------------------------------
-%%  TITLE BLOCK
-%%--------------------------------------------------------------------------
-\begin{center}
-  {\LARGE\bfseries Research Statement}\\[0.8em]
-  {\large Zheng Ma}\\[0.3em]
-  {\normalsize
-    Tenure-Track Associate Professor of Mathematics,
-  Shanghai Jiao Tong University}\\[0.25em]
-  {\normalsize
-    \href{mailto:zhengma@sjtu.edu.cn}{\texttt{zhengma@sjtu.edu.cn}}
-    \enspace\textbar\enspace
-    \href{https://zheng-home.netlify.app}{\texttt{zheng-home.netlify.app}}
-    \enspace\textbar\enspace
-    \href{https://github.com/mazhengcn}{\texttt{github.com/mazhengcn}}
-  }
-\end{center}
-\bigskip
-
-%%--------------------------------------------------------------------------
-%%  CONTENT SECTIONS
-%%--------------------------------------------------------------------------
 \input{contents/introduction}
 \input{contents/kinetic}
 \input{contents/spectral}
 \input{contents/inverse}
 \input{contents/future}
-\input{contents/conclusion}
-
-%%--------------------------------------------------------------------------
-%%  BIBLIOGRAPHY
-%%--------------------------------------------------------------------------
-\vfill
-\printbibliography[title={Selected References}]
-
 \end{document}

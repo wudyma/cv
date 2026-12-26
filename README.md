@@ -10,8 +10,8 @@ School of Mathematical Sciences, Shanghai Jiao Tong University.
 | Full CV · 6 pages | [PDF](dist/cv.pdf) · [Source](cv/main.tex) | [PDF](dist/cv-zh.pdf) · [源文件](cv/main-zh.tex) |
 | Selected CV · 2 pages | [PDF](dist/cv-short.pdf) · [Source](cv/short.tex) | [PDF](dist/cv-short-zh.pdf) · [源文件](cv/short-zh.tex) |
 
-[Research statement](dist/research-statement.pdf) ·
-[Teaching statement](dist/teaching-statement.pdf) ·
+[Research statement](dist/research-statement.pdf) · [Source](research-statement/main.tex)<br>
+[Teaching statement](dist/teaching-statement.pdf) · [Source](teaching-statement/main.tex)<br>
 [代表作](dist/papers/papers.md)
 
 ## Build and check
@@ -27,10 +27,20 @@ verification tools, editor setup and manual statement builds.
 | Command | Result |
 | --- | --- |
 | `make` | Build all four PDFs in `dist/` |
+| `make statements` | Build the English research and teaching statements in `dist/` |
 | `make cv-short-zh.pdf` | Build a single edition using its output filename |
 | `make test` or `make check-cv` | Build and check pagination, typography, bibliography, bookmarks, links and margins |
 | `make proof-cv` | Run the checks and render color and grayscale previews in `build/preview/` |
 | `make ci` | Check an isolated build against `dist/` without modifying published files |
+
+## Update the statements
+
+The two statements and the CVs share [fonts, colors and navigation](cv/identity.tex).
+The [research statement](research-statement/contents/) uses citation keys from
+[publications.bib](cv/publications.bib) to list selected work on the relevant
+page with the same identifiers as the CV. The [teaching statement](teaching-statement/main.tex)
+uses the local course links and [plots the interpolation example](teaching-statement/interpolation.lua)
+directly from the two sets of nodes. Run `make statements` after updating the CV data.
 
 ## Update the CVs
 

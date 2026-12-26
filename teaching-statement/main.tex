@@ -1,367 +1,85 @@
-%%==========================================================================
-%%  Teaching Statement — Zheng Ma
-%%==========================================================================
-\documentclass[12pt, a4paper]{article}
-
-%--- Line spacing -----------------------------------------------------------
-\usepackage{setspace}
-\setstretch{1.15}
-
-%--- Encoding & fonts (LuaLaTeX) --------------------------------------------
-\usepackage{fontspec}
-\setmainfont{TeX Gyre Pagella}[Ligatures=TeX, Numbers=Lining]   % Palatino-style, elegant humanist serif
-\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase, Ligatures=TeX]  % Helvetica-style for headings & visuals
-\setmonofont{Inconsolatazi4}[Scale=0.88]                           % Clean monospace for URLs and code
-\usepackage{microtype}
-
-%--- CJK support (LuaLaTeX) -------------------------------------------------
-\usepackage{luatexja-fontspec}
-\setmainjfont{Noto Serif CJK SC}
-\setsansjfont{Noto Sans CJK SC}
-
-%--- Page geometry ----------------------------------------------------------
-\usepackage[
-  top=2.4cm, bottom=2.4cm,
-  left=2.5cm, right=2.5cm,
-  headheight=26pt
-]{geometry}
-
-%--- Color ------------------------------------------------------------------
-\usepackage{xcolor}
-\definecolor{accentcolor}{HTML}{1B3A6B} % Deep navy blue — prestigious academic tone
-\definecolor{linkcolor}{HTML}{1565C0}   % Classic blue for links
-\definecolor{sectionbg}{HTML}{EEF2F7}   % Light blue-tinted background
-\definecolor{rulecolor}{HTML}{B0BEC5}   % Soft steel gray for decorative rules
-
-%--- Math -------------------------------------------------------------------
-\usepackage{amsmath, amssymb, amsthm, bm}
-\usepackage{unicode-math}
-\setmathfont{TeX Gyre Pagella Math}
-
-%--- Tables & Drawing -------------------------------------------------------
-\usepackage{booktabs}
-\usepackage{colortbl}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{float}
-\usepackage{longtable}
-
-%--- Headers / footers ------------------------------------------------------
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0.3pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height \headrulewidth\hfill}}
-\fancyhead[L]{\small\color{black!60}\textit{Teaching Statement \,---\, Zheng Ma}}
-\fancyhead[R]{\small\color{black!60}\textit{April 2026}}
-\fancyfoot[C]{\small\thepage}
-
-%--- Section titles ---------------------------------------------------------
-\usepackage{titlesec}
-\titleformat{\section}
-{\large\sffamily\bfseries\color{accentcolor}}{\thesection\enspace}{0em}{}
-\titlespacing*{\section}{0pt}{3.2ex plus 0.8ex minus 0.4ex}{0.5ex plus 0.1ex}
-
-\titleformat{\subsection}
-{\normalsize\sffamily\bfseries\color{black!90}}{\thesubsection\enspace}{0em}{}
-\titlespacing*{\subsection}{0pt}{2.2ex plus 0.5ex minus 0.2ex}{0.8ex}
-
-%--- Lists ------------------------------------------------------------------
-\usepackage{enumitem}
-\setlist[itemize]{leftmargin=2em, itemsep=0.3em, topsep=0.5em, parsep=0.1em}
-\setlist[enumerate]{leftmargin=2em, itemsep=0.3em, topsep=0.5em, parsep=0.1em}
-
-%--- Hyperref ---------------------------------------------------------------
-\usepackage[
-  colorlinks=true,
-  linkcolor=linkcolor,
-  citecolor=linkcolor,
-  urlcolor=linkcolor,
-  pdftitle={Teaching Statement --- Zheng Ma},
-  pdfauthor={Zheng Ma}
-]{hyperref}
-
-%--- Typography -------------------------------------------------------------
-\usepackage{parskip}
-\setlength{\parskip}{0.6em plus 0.2em}
-\setlength{\parindent}{0pt}
-\frenchspacing
-\usepackage{xurl}
-
-%%==========================================================================
-%%  DOCUMENT
-%%==========================================================================
+% !TeX program = lualatex
+\documentclass[11pt,a4paper]{article}
+\newcommand{\statementname}{Teaching Statement}
+\newcommand{\shortname}{Teaching}
+\newcommand{\statementnav}{\navitem{start}{Classroom}\hspace{18pt}\navitem{mentoring}{Assessment \& mentoring}}
+\input{../cv/statement.tex}
+\usepackage{tikz}
+\directlua{interpolate = dofile("interpolation.lua")}
+\newcommand{\panel}[2]{%
+  \begin{minipage}[t]{.477\linewidth}
+    \centering
+    \hbox to \linewidth{\kern10pt{\display\sizeat{10.2}{12}\color{ink}#2}\hfill
+      {\paperface\sizeat{9.6}{12}\color{soft}Max error\hspace{4pt}%
+      \mono\sizeat{9}{12}\color{accent}\directlua{interpolate("#1",true)}}\kern6pt}
+    \vspace{4pt}
+    \begin{tikzpicture}[x=20.5pt,y=28pt,font=\mono\sizeat{7.7}{9},text=soft]
+      \draw[hair,line width=.45pt] (-5,0) -- (5,0);
+      \draw[divider,line width=.4pt] (-5,1) -- (5,1);
+      \node[left] at (-5,1) {1};
+      \node[left] at (-5,0) {0};
+      \foreach \x in {-5,0,5} \node[below] at (\x,-.29) {\x};
+      \path (-5,2.07) rectangle (5,-.29);
+      \directlua{interpolate("#1")}
+    \end{tikzpicture}
+  \end{minipage}}
 \begin{document}
+\firstpage{Teaching through numerical experiments}
+\pagetitle[\external{\homepage/teachings}{Course materials}]{What would convince you?}
+\lead{I ask students to design a test their own code could fail. Before they run it, I want them to tell me what they expect, why they expect it and what would change their mind.}
 
-%%--------------------------------------------------------------------------
-%%  TITLE BLOCK
-%%--------------------------------------------------------------------------
-\begin{center}
-  {\LARGE\bfseries Teaching Statement}\\[0.8em]
-  {\large Zheng Ma}\\[0.3em]
-  {\normalsize
-  Tenure-Track Associate Professor of Mathematics, Shanghai Jiao Tong University}\\[0.25em]
-  {\normalsize \href{mailto:mazheng@sjtu.edu.cn}{mazheng@sjtu.edu.cn}}
-\end{center}
+I taught differential equations at Purdue before joining Shanghai Jiao Tong University in 2020. In both numerical analysis and deep learning, I like to pause just before we run a program. That is when students with competing intuitions can explain what they expect to see and why.
 
-\bigskip
+\topic[\resource{numerical-analysis}{Numerical Analysis}]{When every sample is right}
+In spring 2026 I used Runge's function, \(f(x)=1/(1+x^2)\), to ask how adding data could make a polynomial interpolant less accurate. Checking every interpolation node seems thorough. In exact arithmetic, that test is guaranteed to pass.
 
-%%--------------------------------------------------------------------------
-%%  SECTION 1 — Teaching Philosophy
-%%--------------------------------------------------------------------------
-\section{Teaching Philosophy}
+\par\addvspace{4pt}
+\panel{uniform}{Equally spaced nodes}\hfill\panel{chebyshev}{Chebyshev–Lobatto nodes}\par
+\smallnote{Each polynomial (solid) has degree ten and matches the function (dashed) at eleven nodes (dots). We measure the maximum absolute error on the same grid of 10,001 equally spaced points.}
 
-My approach to teaching mathematics and computation rests on a conviction that
-has grown stronger with each passing year: the most lasting gift a teacher can
-give is not a body of knowledge, but a \emph{way of thinking}.
-Content becomes outdated; methods endure.
-Every course I teach --- from undergraduate numerical analysis to graduate
-high-performance scientific computing --- is organized around this principle.
+I ask students to write the interpolant themselves and decide where to test it. Moving the nodes while holding the degree fixed gives us a reason to revisit the interpolation error formula. The product of distances to the nodes helps explain the oscillations near the endpoints. I then ask where they would spend one more function evaluation.
 
-\subsection{Teach the Method, Not the Content}
+\topic[\resource{computational-methods}{MATH 6004}]{What a small residual can tell us}
+In my Chinese and English sections of graduate \emph{Computational Methods}, I use two systems with the same matrix. Their right-hand sides differ in just one entry.
+\[
+ A=\begin{pmatrix}1&1\\1&1.0001\end{pmatrix}, \qquad
+ A\binom{1}{1}=\binom{2}{2.0001}, \qquad
+ A\binom{0}{2}=\binom{2}{2.0002}.
+\]
 
-In a rapidly evolving technological landscape, specific algorithms or
-numerical schemes may be superseded by new tools within years of a student's
-graduation.
-What cannot be superseded is the ability to \emph{ask the right question},
-to \emph{break a hard problem into tractable pieces}, and to
-\emph{reason about approximation and error}.
-Rather than covering the maximum possible material, I deliberately slow down
-at foundational ideas --- convergence, stability, well-posedness, the interplay
-between continuous and discrete mathematics --- and ask students to derive,
-question, and reconstruct.
-In my \emph{Scientific Computing} and \emph{Numerical Analysis} courses,
-for instance, students are required to implement algorithms from scratch
-before they are permitted to use library routines.
-Only by feeling the difficulty of the implementation do they truly internalize why
-a method works, and where it might fail.
+Both solutions have zero residual. Changing one input by \(10^{-4}\) still doubles the second component of the solution. A student who suspects a programming error can check the arithmetic by hand. A classmate who suspects sensitivity to the data can estimate the condition number.
 
-\subsection{Bidirectional Learning: Teaching as Conversation}
+I welcome the disagreement. It tells me whether I need to revisit the algorithm or the conditioning of the problem. We return to this distinction when comparing sparse solvers in \emph{Scientific Computing}.
 
-I regard every class as an opportunity to learn, not merely to instruct.
-Students at Shanghai Jiao Tong University come from diverse backgrounds in
-mathematics, engineering, and computer science; their questions and
-misconceptions constantly reveal blind spots in my own understanding and
-expose gaps in my explanations.
-I welcome challenge, confusion, and pushback as productive signals.
-Over the years, student questions have prompted me to revise derivations,
-discover cleaner proofs, and occasionally reconsider aspects of my own
-research.
-Teaching, at its best, is a dialogue: the teacher shapes the student's
-thinking, and the student sharpens the teacher's.
+\nextpage{mentoring}{Assessment and mentoring}{Teaching and supervision}{1}
+\pagetitle[\resource{deep-learning-ai}{MATH 2806}]{Learning to question a model}
+\lead{Shuffling a sequence of phone readings barely changes the scores of two classifiers. For one model I ask students for a proof. For the other I ask for a better test.}
 
-\subsection{Connecting Mathematics to Applications: Emphasizing \emph{Hands-On} Competence}
+\topic[\external{\courseurl{deep-learning-ai}materials/notebooks/pytorch-09-activity-recognition.ipynb}{Lab notebook}]{An experiment with a phone sensor}
+I introduced \emph{Hands-on Deep Learning (Python)} in fall 2025 for undergraduate mathematics majors. The sixteen sessions pair mathematical discussion with labs, from checking gradients by hand to testing a PyTorch implementation of multi-head attention against a reference layer.
 
-Pure mathematical theory, however beautiful, becomes inert without contact
-with real problems.
-I insist on grounding every abstract concept in a concrete application.
-In \emph{Scientific Computing}, classical topics such as iterative solvers and
-spectral methods are immediately paired with physical simulation exercises ---
-heat diffusion, fluid flow, wave propagation.
-In \emph{Hands-On Deep Learning (Python)}, students do not merely read about
-neural networks; they build, train, and diagnose them on genuine datasets.
-The course title captures the philosophy perfectly: ``\emph{动手}'' (hands-on)
-is not an optional enrichment but the primary mode of learning.
+We use six channels of phone measurements to classify human activities. We test on people whose data were held out from training, then shuffle the time samples within each window. Moving all six channels together preserves simultaneous readings. Which model should lose the most accuracy?
 
-I believe that mathematical education in the service of engineering and science
-must produce graduates who can \emph{close the loop} between theorem and code,
-between analysis and experiment.
-A student who can prove a convergence theorem but cannot implement the method,
-or who can train a model but cannot explain why it converges, has only half
-the competence the modern world demands.
+\par\addvspace{9pt}
+{\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{0pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr}
+\display\sizeat{10.3}{12}Activity recognition & \display\sizeat{10.3}{12}Original order & \display\sizeat{10.3}{12}Shuffled & \display\sizeat{10.3}{12}Change\\[2pt]
+\noalign{\color{hair}\hrule height .48pt\vskip 4pt}
+Gated recurrent unit & 0.825 & 0.709 & \textcolor{accent}{−0.116}\\
+Self-attention with position embeddings & 0.857 & 0.854 & −0.003\\
+Self-attention without position embeddings & 0.855 & 0.855 & 0.000
+\end{tabular*}\par}
+\smallnote{Macro F1 on the same test set before and after shuffling. Each row uses a single trained model.}
 
-\subsection{Teaching for the AI Era: Breadth, Agility, and Judgment}
+The last row is a linear algebra exercise. Without position information, shuffling the inputs permutes the attention outputs. Averaging those outputs removes the permutation. The middle row calls for more care. Position embeddings let the model use order, and a small change in the average score could hide a large effect on one activity. A useful next test is to compare recall for each activity.
 
-Artificial intelligence is reshaping what it means to be a scientist or
-engineer.
-Rote memorization and narrow specialization are becoming less valuable;
-the ability to \emph{navigate unfamiliar territory quickly} is becoming
-essential.
-My teaching therefore emphasizes three meta-skills:
+\topic{What I look for in student work}
+In \emph{Introduction to AI} and \emph{AI Fundamentals (A)}, I ask how students would check an explanation offered by an AI tool. For example, suppose it claims that a model ignores time because its score barely changed. What evidence would distinguish that claim from gains on one activity cancelling losses on another?
 
-\begin{enumerate}
-  \item \textbf{Learning how to learn.}
-    I dedicate time in every course to discussing how to read technical
-    literature efficiently, how to identify key ideas in a new paper or
-    software library, and how to use AI tools as \emph{accelerators}
-    rather than crutches.
-    A student who can orient themselves in an unfamiliar field within days ---
-    rather than months --- will always outpace one who knows a single
-    domain deeply but cannot venture beyond it.
+For future projects I plan to ask for a prediction written before the run, a reproducible comparison and a proposed next test. I would give credit for identifying the assumption behind a failed prediction.
 
-  \item \textbf{Prioritizing what matters.}
-    Not all knowledge is equally important.
-    I teach students to distinguish \emph{foundations} (which generalize
-    across fields) from \emph{techniques} (which are domain-specific and
-    often searchable) from \emph{trivia} (which need not be memorized at all).
-    In an era when large language models can retrieve facts on demand,
-    the scarce resource is \emph{judgment}: knowing what to ask, what to trust,
-    and what to verify.
+\topic[\external{\homepage/people}{Research group}]{From coursework to a research question}
+I supervise six doctoral students. Two of my former students, Keke Wu and Yekun Zhu, worked with me on multiscale transport and DeepRTE. My \textlink{\paperurl{Zhou2027}}{work on preconditioning} with Wu and current student Nan Zhou suggests a project for my \resource{ai4pde}{open lectures on neural PDE solvers}.
 
-  \item \textbf{Width before depth.}
-    My guiding heuristic for a student's early career is: \emph{go wider
-    first, deeper with AI when you need it}.
-    Broad exposure to mathematics, computation, physics, and engineering creates
-    the cross-domain intuitions that spark creative research.
-    Depth can be acquired on demand, especially with the assistance of modern
-    AI tools, but breadth --- the ability to see unexpected connections ---
-    must be cultivated progressively over years.
-    I encourage my students to take courses outside their immediate specialty,
-    to read across disciplines, and to resist the temptation of premature
-    specialization.
-\end{enumerate}
-
-%%--------------------------------------------------------------------------
-%%  SECTION 2 — Courses Taught
-%%--------------------------------------------------------------------------
-\section{Teaching Experience}
-
-Since joining Shanghai Jiao Tong University in 2020, I have taught a range of
-undergraduate and graduate courses spanning computational mathematics, numerical
-analysis, and artificial intelligence.
-The table below summarizes the courses to which I have made substantial
-independent contributions.
-
-\vspace{0.5em}
-
-{\small
-  \begin{longtable}{@{}p{5.8cm} l l r r@{}}
-    \toprule
-    \textbf{Course} & \textbf{Level} & \textbf{Term} & \textbf{Credits} & \textbf{Hours (personal)} \\
-    \midrule
-    \endhead
-    \bottomrule
-    \endfoot
-    数值分析 (Numerical Analysis)
-    & UG & 2025--26 S2 & 3 & 48 \\
-    人工智能基础（A）(AI Fundamentals)
-    & UG & 2025--26 S2 & 2 & 32 \\
-    动手学深度学习（Python）
-    & UG & 2025--26 S1 & 2 & 32 \\
-    计算方法 (Computational Methods)
-    & Grad & 2025--26 S1 & 3 & 48 \\[2pt]
-    科学计算 (Scientific Computing)
-    & UG & 2024--25 S2 & 3 & 48 \\
-    研讨课~II (Seminar II)
-    & UG & 2024--25 S2 & 3 & 48 \\
-    人工智能导论 (Introduction to AI)
-    & UG & 2024--25 S2 & 1 & 16 \\
-    计算方法 (Computational Methods)
-    & Grad & 2024--25 S1 & 3 & 48 \\
-    微分方程的高性能计算
-    & Grad & 2024--25 S1 & 2 & 32 \\[2pt]
-    科学计算 (Scientific Computing)
-    & UG & 2023--24 S2 & 3 & 48 \\
-    科学问题的可计算建模
-    & Grad & 2023--24 S2 & 1 & 16 \\
-    计算方法 (Computational Methods)
-    & Grad & 2023--24 S1 & 3 & 48 \\
-    微分方程的高性能计算
-    & Grad & 2023--24 S1 & 1 & 16 \\[2pt]
-    科学计算 (Scientific Computing)
-    & UG & 2022--23 S2 & 3 & 48 \\
-    计算方法 (Computational Methods)
-    & Grad & 2022--23 S1 & 3 & 48 \\[2pt]
-    科学计算 (Scientific Computing)
-    & UG & 2021--22 S2 & 3 & 48 \\
-    计算方法 (Computational Methods)
-    & Grad & 2021--22 S1 & 3 & 48 \\[2pt]
-    微分方程数值解法 (Numerical PDEs)
-    & Grad & 2020--21 S2 & 3 & 48 \\
-    科学计算 (Scientific Computing)
-    & UG & 2020--21 S2 & 3 & 48 \\
-  \end{longtable}
-}
-
-Graduate sections of \emph{Computational Methods} (MATH6004) are delivered in
-parallel Chinese and English to accommodate international students.
-Undergraduate courses are all conducted in Chinese.
-
-%%--------------------------------------------------------------------------
-%%  SECTION 3 — Course Development
-%%--------------------------------------------------------------------------
-\section{Course Development and Innovation}
-
-\subsection{Hands-On Deep Learning (Python)}
-
-In 2025 I introduced \emph{Hands-On Deep Learning (Python)} (MATH2806), a
-new required course for undergraduate mathematics majors.
-The course is modeled on the open-source textbook \emph{Dive into Deep Learning}
-(\url{https://d2l.ai}), whose central pedagogical idea --- every concept is
-immediately paired with executable code --- aligns perfectly with my
-philosophy of hands-on learning.
-Students implement, from scratch, key architectures including multilayer
-perceptrons, convolutional neural networks, recurrent networks, and
-transformers, using PyTorch.
-The course bridges the department's traditional numerical analysis curriculum
-and the rapidly evolving practice of machine learning, and it reflects my
-belief that a modern applied mathematician must be fluent in both worlds.
-
-\subsection{Scientific Computing as a Bridge Course}
-
-\emph{Scientific Computing} (MATH2802) has been my primary undergraduate
-teaching responsibility since my arrival at SJTU.
-Over successive offerings I have steadily increased the programming component,
-migrating from MATLAB-based exercises to Python/NumPy/SciPy workflows.
-Problem sets now include open-ended simulation projects --- modeling
-epidemiological dynamics, simulating partial differential equations on irregular
-domains, and benchmarking iterative solvers on sparse systems drawn from
-finite element discretizations.
-These projects require students to integrate mathematical analysis, algorithmic
-thinking, and software engineering, and they have produced some of the most
-creative and rigorous student work I have encountered.
-
-\subsection{AI Literacy for Mathematics Students}
-
-As AI tools become ubiquitous, I have incorporated structured discussions of
-AI-assisted research and learning into multiple courses.
-In \emph{Introduction to AI} (MATH1804) and the general-education course
-\emph{AI Fundamentals} (MATH1116), I go beyond tool demonstrations to address
-epistemic questions: How do you know when to trust an AI-generated result? How
-do you efficiently decompose a learning task so that AI tools accelerate rather
-than substitute for understanding?
-These conversations are not asides; they are central to preparing students for
-careers in which human--AI collaboration will be the norm.
-
-%%--------------------------------------------------------------------------
-%%  SECTION 4 — Future Directions
-%%--------------------------------------------------------------------------
-\section{Future Directions}
-
-Looking ahead, I plan to develop a new graduate course on
-\emph{Scientific Machine Learning} that unifies classical numerical analysis
-with modern deep learning methodology --- covering physics-informed neural
-networks, neural operators, and the mathematical foundations of generative
-models, with a strong emphasis on provable guarantees and
-hands-on computational projects.
-
-I also intend to expand the use of project-based assessment across my courses,
-replacing some conventional examinations with open-ended computational
-investigations that require students to formulate, solve, and critically
-evaluate a mathematical problem of their choosing.
-This approach rewards precisely the skills I most want to cultivate:
-breadth of vision, agility in learning, and rigorous judgment.
-
-Finally, I am committed to making high-quality mathematical education in
-scientific computing accessible beyond SJTU's campus.
-Several of my courses already have openly available lecture notes and code
-repositories, and I plan to continue developing these resources in collaboration
-with colleagues and students.
-
-%%--------------------------------------------------------------------------
-%%  CLOSING
-%%--------------------------------------------------------------------------
-\vspace{1.5em}
-\noindent\rule{\textwidth}{0.4pt}
-\vspace{0.3em}
-
-\noindent
-{\small
-  Teaching, for me, is inseparable from research: both are acts of inquiry,
-  and both are most productive when conducted in a spirit of genuine curiosity
-  and mutual respect.
-  I am grateful every semester for the students who challenge my thinking,
-  correct my mistakes, and remind me why mathematics matters.
-}
-
+Can a network that predicts a solution poorly still accelerate an iterative solver? I would start with a small problem the student can solve exactly, then let them choose a baseline. If the network saves half the iterations but doubles the cost of each one, what have we gained? I want the student to decide what to measure next and defend that choice.
 \end{document}

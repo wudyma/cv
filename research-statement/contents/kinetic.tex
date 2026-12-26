@@ -1,157 +1,24 @@
-%%--------------------------------------------------------------------------
-%%  SECTION 2: KINETIC EQUATIONS & DEEPRTE
-%%--------------------------------------------------------------------------
-\section{Foundation Models \& Structure-Preserving AI for Kinetic Equations}
+\nextpage{transport}{Machine learning for kinetic equations}{Scientific machine learning}{1}
+\pagetitle{Machine learning for kinetic equations}
+\lead{Our \emph{PNAS} paper showed how to learn a reduced description of a gas. In two NSFC projects I led from 2023 to 2025, we developed APNNs to retain the diffusion limit and DeepRTE to predict the response to new sources of radiation.}
 
-\noindent\textit{Why it matters.}\enspace
-Kinetic equations are among the most computationally expensive models in all
-of science.  A single RTE simulation in nuclear reactor transport involves
-$10^8$--$10^{12}$ phase-space unknowns, with run times on classical
-supercomputers measured in hours.  Fusion plasma simulations face a starker
-challenge: real-time feedback control of a tokamak plasma requires millions
-of Vlasov--Maxwell evaluations per second, a throughput that is five to six
-orders of magnitude beyond what current particle-in-cell (PIC) codes can
-deliver.  Equally important is the \emph{multiscale} structure of these
-equations: in the limit $\varepsilon \to 0$ (small Knudsen number), the
-kinetic model degenerates to a macroscopic diffusion or fluid system, but
-classical numerical discretizations become stiff and impose a time-step
-restriction $\Delta t = O(\varepsilon)$, adding an entire order of
-computational difficulty to an already intractable problem.
+\topic[\external{\paperurl{Han21983}}{PNAS 2019 · Tables 1–2}]{Moment closure across flow regimes}
+Each training simulation used a spatially constant Knudsen number. To test the closure across flow regimes, we varied it from \(10^{-3}\) to \(10\) within a single domain. Without retraining, our Galilean-invariant closure predicted the macroscopic variables with relative absolute errors of 1.53\% for the BGK model and 1.42\% for Maxwell molecules.
 
-Neural operators have emerged as a powerful paradigm for learning PDEs, offering capabilities that extend beyond traditional numerical solvers to modeling physical phenomena directly from experimental data. Concurrently, integrating physical constraints into machine learning models---popularized by architectures like PINNs and the DeepRitz method---has proven essential to significantly reduce the dependency on massive datasets. These twin principles drive our research program: first, developing \textbf{DeepRTE} to directly capture the complex structural mappings inherent in neural operators; and second, designing \textbf{Asymptotic-Preserving Neural Networks (APNNs)} to rigorously embed physical constraints into the training process, guaranteeing physical fidelity in multiscale regimes.
+\topic[\external{\homepage/research/apnn}{Multiscale transport}]{APNNs and the diffusion limit}
+When collisions are frequent, many density fields satisfy the leading equilibrium condition. A small kinetic residual can therefore hide a large error in the density. With Shi Jin and Keke Wu, I developed asymptotic-preserving neural networks (APNNs). For linear transport we separate the angular mean \(\rho\) of the distribution \(f\) from a correction scaled by the Knudsen number \(\varepsilon\).
+\[
+  f=\rho+\varepsilon g,\qquad \langle g\rangle_v=0,\qquad
+  \partial_t\rho+\nabla_x\cdot\langle v g\rangle_v=0 .
+\]
+Although \(\varepsilon g\) vanishes in the diffusion limit, \(g\) still determines the flux. Training on the density equation and the equation for \(g\) preserves the dynamics of \(\rho\) as \(\varepsilon\to0\). We have also built APNNs using even–odd decompositions and local conservation laws.
 
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[
-      node distance=1.2cm and 2.5cm,
-      font=\small\sffamily,
-      concept/.style={draw=accentcolor, thick, rounded corners=3pt, align=center, fill=accentcolor!5, minimum height=1.3cm, text width=6cm},
-      solution/.style={draw=black!70, thick, rounded corners=3pt, align=center, fill=white, minimum height=1.3cm, text width=6cm},
-      arrow/.style={-{Stealth[scale=1.1]}, thick, draw=accentcolor}
-    ]
+\topic[\external{\softwareurl{Code}}{JAX code}\hspace{10pt}\external{\softwareurl{Models}}{Models}\hspace{10pt}\external{\softwareurl{Dataset}}{Data}\hspace{10pt}\external{\softwareurl{Guide}}{Guide}]{DeepRTE for repeated illumination}
+If a medium stays fixed, why solve the transport equation anew for every light source? With Yekun Zhu and Min Tang, I designed DeepRTE around the Green's function representation of steady radiative transfer. We pretrained an attention network on localized incoming beams. The network combines their responses to predict the radiation field for a new illumination.
 
-    % Concepts
-    \node[concept] (no) {\textbf{Neural Operators}\\[0.2em] \footnotesize Best for learning PDEs \& modeling\\physics directly from data};
-    \node[concept, right=0.8cm of no] (phys) {\textbf{Physical Constraints}\\[0.2em] \footnotesize Reduce data usage\\(e.g., DeepRitz, PINNs)};
+\par\addvspace{9pt}
+\benchrow{Fast sweeping}{soft}{285}{16.7 s}
+\benchrow{DeepRTE inference}{accent}{39.25}{2.3 s}
+\smallnote{On the same four NVIDIA RTX 4090 GPUs, DeepRTE gave a \(7.3\times\) speedup at inference, excluding training. Across nine combinations of new boundary conditions and scattering regimes, root mean square percentage errors ranged from 1.65\% to 3.57\% (DeepRTE, Tables 7 and 10).}
 
-    % Solutions
-    \node[solution, below=1.2cm of no] (deeprte) {\textbf{DeepRTE}\\[0.2em] \footnotesize Solves the structure of neural operators};
-    \node[solution, below=1.2cm of phys] (apnn) {\textbf{APNNs}\\[0.2em] \footnotesize Addresses physical constraints in training};
-
-    % Edges
-    \draw[arrow] (no) -- (deeprte);
-    \draw[arrow] (phys) -- (apnn);
-
-  \end{tikzpicture}
-  \vspace{-0.5em}
-  \caption{Two pillars of our scientific machine learning framework: data-driven operator learning and physics-constrained efficiency.}
-\end{figure}
-
-\subsection{DeepRTE: A Foundation Model for Radiative Transfer}
-
-\emph{My most recent and important work} is the development of
-\textbf{DeepRTE}~\cite{DeepRTE2026}, an efficient neural operator approach
-for the steady-state Radiative Transfer Equation (RTE). The RTE is a diﬀerential-integral
-equation that governs the propagation of radiation through a participating
-medium, with applications spanning diverse domains such as neutron transport,
-atmospheric radiative transfer, heat transfer, and optical imaging.
-Classical deterministic methods typically involve discretizing the equation
-in both spatial and angular variables, which is computationally expensive and
-is considered as one of the core tasks in high-performance computing.
-Our DeepRTE framework demonstrates superior computational eﬃciency for solving
-the steady-state RTE, surpassing traditional methods and existing neural
-network approaches. This eﬃciency is achieved by embedding physical
-information through derivation of the RTE and mathematically-informed network
-architecture, and using a mesh-free neural operator framework with inherent
-zero-shot capability.
-
-\begin{figure}[H]
-  \centering
-  \small\sffamily
-  \rowcolors{2}{sectionbg}{white}
-  \begin{tabularx}{0.98\textwidth}{
-      >{\hsize=1.2\hsize\raggedright\arraybackslash}X
-      >{\hsize=0.9\hsize\raggedright\arraybackslash}X
-      >{\hsize=0.9\hsize\raggedright\arraybackslash}X
-    }
-    \toprule
-    \rowcolor{accentcolor!10}
-    \textbf{\textcolor{accentcolor}{Aspect}} & \textbf{\textcolor{accentcolor}{Classical Solvers (e.g., $S_N$)}} & \textbf{\textcolor{accentcolor}{DeepRTE Foundation Model}} \\
-    \textbf{Run Time (Inference)} & $10^4$--$10^6$ seconds per geometry & $\sim 2.3$ s ($4\times$ GPU, $83.9\times$ speedup) \\
-    \textbf{Mathematical Scope} & Equation discretization & Direct operator mapping $\mathcal{A}: (I^{-}, \mu_t, \mu_s, p) \mapsto I$ \\
-    \textbf{Reusability} & None natively & Zero-shot generalization without retraining \\
-    \textbf{Distribution} & Specialized Fortran/C++ libraries & Hugging Face checkpoints, JAX/Flax APIs \\
-    \bottomrule
-  \end{tabularx}
-  \vspace{-0.5em}
-  \caption{A paradigm shift in radiative transfer: DeepRTE replaces costly per-instance simulation with efficient inference across variable geometries.}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{figures/architecture.pdf}
-  \caption{DeepRTE network architecture. The diagram illustrates the alterations in various inputs throughout the process. The Attenuation Module processes phase coordinates and coefficients to approximate operators $\mathcal{J}$ and $\mathcal{L}$, followed by the Scattering Module handling angular quadrature evaluations for operator iterations. Ultimately, the Green's function $G^{\text{NN}}$ is multiplied by the boundary conditions and integrated over $\Gamma_-$ to compute the radiation field.}
-  \label{fig:deeprte_arch}
-\end{figure}
-
-The engineering realization is as critical as the mathematical novelty.  DeepRTE
-is implemented entirely in JAX/Flax for maximum hardware acceleration,
-containerized with Docker for reproducible deployment, and distributed via:
-\begin{itemize}
-  \item GitHub package with full training/inference pipeline:\\\texttt{\href{https://github.com/mazhengcn/deeprte}{github.com/mazhengcn/deeprte}}
-  \item Pre-trained checkpoints and datasets on Hugging Face:\\\texttt{\href{https://huggingface.co/mazhengcn/deeprte}{huggingface.co/mazhengcn/deeprte}}
-\end{itemize}
-This represents a qualitative shift in computational physics: rather than an
-isolated scheme for an individual problem, DeepRTE provides the community
-with a \emph{reusable computational asset} that amortizes the immense initial
-training cost across thousands of downstream, domain-specific tasks.
-
-\subsection{Asymptotic-Preserving Neural Networks Framework}
-
-The central contribution of my group in this area is the development of the \emph{Asymptotic-Preserving Neural Networks} (APNNs) framework. This is not merely a single model, but a fundamentally new series of physics-informed methodologies to address multiscale problems and asymptotic-preserving (AP) properties.
-
-The key insight driving this framework is that when using neural networks to solve PDEs, the equations are inherently transformed into optimization problems. Consequently, the hard constraints of classical solutions and parameters are relaxed into soft constraints. In a data-driven setting or within pure PINN setups, such soft constraints fail drastically in extreme multiscale regimes (e.g., Knudsen number $\varepsilon \to 0$), leading to severe performance degradation due to spectral bias and stiffness.
-
-To rectify this, APNNs decouple the multiscale constraints. We incorporate the micro--macro decomposition algebraically into the overall construction, forming multiple or even redundant equations to guide the relaxed optimization safely toward the correct limit. Essential physical properties---such as mass/density conservation or Maxwellian convergence---are inherently satisfied as \textbf{hard architectural constraints}. This formulation guarantees that even with highly limited labeled data and the presence of optimization inaccuracies, the learned network will naturally preserve uniform accuracy across all scales and correctly degenerate to the macroscopic limits. The framework is flexible and not bound merely to PINNs; it thrives seamlessly with DeepRitz or general neural-operator paradigms.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{figures/apnn-diagram.png}
-  \caption{The AP commutative diagram: minimizing the residual $\mathcal{R}\to 0$ at finite $\varepsilon$ automatically yields the correct $\varepsilon\to 0$ limit, guaranteeing uniform accuracy across all scales.}
-  \label{fig:apnn_diagram}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.6\textwidth]{figures/apnn-example.png}
-  \caption{The APNN architecture with decoupled macro branch (green, density $\rho$) and micro branch (blue, deviation $g$), each subject to the correct limiting equations as hard constraints during training.}
-  \label{fig:apnn_arch}
-\end{figure}
-
-The framework has successfully revolutionized the treatment of numerous canonical multiscale kinetic systems. We summarize these works below:
-
-\begin{itemize}
-  \item \textbf{Basic APNN for Linear Transport}~\cite{APNN2023,APNN2024}: We first established the APNN framework using the even-odd decomposition for linear transport equations. We proved uniform accuracy from the kinetic regime to the diffusion limit. The network achieves optimal performance on problems where standard PINNs fail completely for $\varepsilon < 10^{-3}$, without relying on strict mesh refinement.
-
-  \item \textbf{APNN for Non-linear Systems (VPFP)}~\cite{APNN-VPFP2024}: Moving to high-field regimes, we extended APNNs to the Vlasov--Poisson--Fokker--Planck system. By adapting the loss formulation and microscopic structures, the updated network captures AP behavior under complex, long-range electromagnetic self-interactions.
-
-  \item \textbf{Operator-Learning variants (AP-CON, GRTE-APNN)}~\cite{APCON2024, Wu2025}: Integrating operator theories, we constructed variants like AP-CON for Gray radiative transfer using convolutional DeepONets. These advanced pipelines generalize across $10^4$ distinct optical configurations seamlessly, reaching classical $S_N$ solver accuracy but operating $10^3\times$ faster in inference.
-
-  \item \textbf{Recurrent Temporal Extensions (RT-APNN)}~\cite{RTAPNN2025}: For pure time-dependent analysis, we developed Recurrent Temporal APNNs, employing GRU mechanisms with physical priors to capture long-time dynamics smoothly without suffering instability across varied timescales.
-
-\end{itemize}
-
-\subsection{Asymptotic-Preserving Random Feature Methods}
-
-Beyond neural networks, in collaboration with Jingrun~Chen (USTC), we
-developed an \emph{asymptotic-preserving random feature method}
-(AP-RFM)~\cite{AP-RFM2025} for multiscale radiative transfer.  Random
-feature methods expand the solution in a random basis
-$\sigma(\omega_j \cdot x + b_j)$ with fixed random weights, offering
-mesh-free approximation with theoretically controllable error at
-$O(N)$ complexity.  By encoding the micro--macro decomposition into both
-the basis construction and the least-squares fitting, AP-RFM achieves uniform
-accuracy across all Knudsen numbers at a cost substantially lower than neural
-network training.  This result demonstrates that the AP design principle is
-a general mathematical framework---not a property specific to any particular
-machine learning architecture.
+\papers{APNN2023,APNN2024,DEEPRTE2026}

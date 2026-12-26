@@ -1,55 +1,26 @@
-%%--------------------------------------------------------------------------
-%%  SECTION 5: FAST SPECTRAL ALGORITHMS
-%%--------------------------------------------------------------------------
-\section{Fast Spectral Algorithms for Kinetic Equations}
+\nextpage{solvers}{From prediction to preconditioning}{Numerical linear algebra}{1}
+\pagetitle{From prediction to preconditioning}
+\lead{If a neural operator gives me two significant digits and I need six, can I use what it learned to help a classical solver find the remaining four?}
 
-\noindent\textit{Why it matters.}\enspace
-Classical fast algorithms play an indispensable dual role in my research
-program.  They are the reference solvers that generate ground-truth data
-for training and validating all machine learning models, and they are
-independent scientific contributions that extend the computational frontier
-of kinetic theory.  Without reliable, efficient classical solvers, the
-benchmarking of any AI-based method is scientifically unsound.
+\topic{Which errors disappear first?}
+In my joint work on the Frequency Principle, we observed that neural networks often fit low-frequency components of a target before high-frequency ones. A damped Jacobi iteration for a discrete Poisson problem behaves quite differently. It suppresses oscillatory error particularly well.
 
-The direct evaluation of the Boltzmann collision integral at velocity-space
-resolution $N^3$ requires $O(N^6)$ operations per time step---completely
-intractable for three-dimensional non-equilibrium gas dynamics even on
-modern supercomputers.  Fast spectral methods that exploit the convolution
-structure of the collision operator in Fourier space reduce this to
-$O(N^4 \log N)$ for the elastic Boltzmann operator, but the \emph{inelastic}
-Boltzmann operator---governing granular gases, vibrationally excited molecular
-gases, and certain plasma-neutral interactions---had not been treated by any
-algorithm achieving better than $O(N^6)$ prior to our work.
+Two approximations with similar error norms can thus have complementary error spectra. With my collaborators I studied how regularity affects the rate at which networks learn different frequency bands. This suggested a new use for a model whose predictions fall short of the desired accuracy.
 
-During my postdoctoral appointment at Purdue University (mentored by
-Jingwei~Hu), I developed a \emph{fast spectral method for the inelastic
-Boltzmann collision operator}~\cite{HU2019119}, achieving $O(N^2 \log N)$
-complexity per velocity mode by uncovering a previously unrecognized
-convolution structure in the inelastic collision kernel after a suitable
-change of variables in Fourier space.  This is, to our knowledge, the
-first sub-cubic algorithm for the inelastic operator.  The method handles
-the full non-equilibrium collision dynamics and has been validated against
-Direct Simulation Monte Carlo (DSMC) benchmarks for heated granular gas
-flows across a broad range of inelasticity parameters.
+\topic{A correction for the residual}
+With Nan Zhou and Keke Wu, I studied Fourier neural operators trained on pairs of sources and solutions. For the linear system \(Au=b\), the derivative of the ideal solution map takes a perturbation of the source to the corresponding change in the solution. This suggests applying the Jacobian of the trained operator \(\mathcal N_\theta\) to the residual \(r_k\) at an iterate \(u_k\).
+\[
+  r_k=b-Au_k,\qquad
+  \underbrace{u-u_k}_{\text{exact correction}}=A^{-1}r_k,
+  \qquad
+  \underbrace{D\mathcal{N}_{\theta}(b)\,r_k}_{\text{network response}}
+  \ \approx\ A^{-1}r_k .
+\]
+The approximation on the right can fail even if the network is accurate on every training example. Training constrains the values of the solution map at those examples but leaves its derivatives poorly determined. Our analysis identifies useful structure in the Jacobian. We devised a post-processing method called purification that extracts a preconditioner without retraining the network.
 
-The implementation is released as open-source software:
-\begin{itemize}
-  \item \href{https://github.com/mazhengcn/fsm-inelastic-boltzmann}{%
-    \texttt{mazhengcn/fsm-inelastic-boltzmann}}: the complete spectral
-    solver for the inelastic Boltzmann operator.
-  \item \href{https://github.com/mazhengcn/kipack}{\texttt{mazhengcn/kipack}}:
-    a high-performance Python package supporting both elastic and inelastic
-    Boltzmann operators, with GPU acceleration via JAX/CuPy and a clean
-    NumPy interface.
-\end{itemize}
-These tools are actively used in our group and by external collaborators to
-generate training data for APNNs and DeepRTE, closing the loop between fast
-classical algorithms and modern machine learning.
+\topic{Counting the work}
+On Helmholtz problems our preconditioner reduced the mean iteration count of flexible GMRES by a factor of up to \(12.4\) relative to the unpreconditioned method. For nonlinear convection–diffusion problems, the mean cumulative GMRES iteration count fell by a factor of up to \(9.6\) relative to unpreconditioned Newton–GMRES.
 
-Earlier work~\cite{APUQ-Jin2017,APUQ-Jin2018} developed rigorous AP--UQ
-methods for uncertain transport and hyperbolic equations via stochastic
-Galerkin discretizations, establishing uniform spectral convergence from the
-kinetic regime to the diffusion limit in the presence of random inputs.  These
-results provided both the mathematical framework and the design intuition that
-informed the APNN architecture, and they remain the most complete rigorous
-analysis of uncertainty quantification for multiscale kinetic theory.
+To translate iteration counts into time savings, I plan to measure the cost per application and compare against problem-specific preconditioners as the mesh is refined.
+
+\papers{FP1,Luo2021,Zhou2027}

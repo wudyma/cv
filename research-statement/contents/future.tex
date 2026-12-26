@@ -1,56 +1,20 @@
-%%--------------------------------------------------------------------------
-%%  SECTION 6: FUTURE RESEARCH DIRECTIONS
-%%--------------------------------------------------------------------------
-\section{Future Research Directions}
+\nextpage{outlook}{Quantum transport and future directions}{Quantum scientific computing}{2}
+\pagetitle[\external{\homepage/research}{Projects}]{The cost of recovering an observable}
+\lead{A quantum algorithm can represent a particle distribution compactly. The cost of measuring even one feature of that distribution can change the case for using the algorithm.}
 
-\noindent\textit{Why it matters.}\enspace
-The transition from specialized neural solvers to the overarching
-``Agent of Real Physical Science'' paradigm requires overcoming several rigid
-theoretical and scale-related bottlenecks. My ongoing and planned research
-addresses these bottlenecks across three interconnected frontiers, each
-combining fundamental mathematical questions with high-stakes engineering
-applications. These directions extend the full-stack AI logic from the
-foundational models developed to date toward next-generation plasma physics,
-provable uncertainty quantification in inverse problems, and generalized
-structure-preserving learning.
+\topic{Proton transport in a CT geometry}
+In joint work with Mohan Wang, Kaiwen Weng, Junpeng Hu, Tingxin Xie and Lei Zhang, I study how to recover a three-dimensional dose distribution from a model of proton transport. The geometry comes from computed tomography. As protons travel through the medium they lose energy, and the evolution we want to compute is nonunitary.
 
-\subsection{Foundation Models for Plasma and Fusion Confinement}
+Through Schrödingerization we introduce an auxiliary coordinate and embed the problem in a larger system that evolves unitarily. Recovering a dose distribution requires choosing a window in that coordinate. Its location and width affect both the accuracy of the recovered field and the probability of a successful readout. We studied this trade-off for 25 beamlets in GPU simulations of the quantum algorithm.
 
-Building on the DeepRTE paradigm, I am developing operator-learning
-foundation models for the Vlasov--Maxwell system governing fusion plasma
-dynamics.  The scientific target is a surrogate model that replaces PIC
-simulations for tokamak transport calculations, accurate across the full
-kinetic-to-fluid spectrum and evaluable in milliseconds for real-time feedback
-control of plasma shape and stability---a prerequisite for commercially viable
-fusion energy.  This project is being developed in collaboration with plasma
-physicists at SJTU's Institute of Natural Sciences.  A key open challenge is
-the preservation of physical invariants (total energy, $L^2$ norm of the
-distribution function, entropy inequality) within the operator-learning
-architecture, connecting directly to the structure-preserving research thread
-below.
+My next question is how the cost changes if we ask for a weighted integral over a region instead of the entire dose field. For each target I would fix an error tolerance and include state preparation, evolution and repeated measurements in the comparison with a classical transport solver.
 
-\subsection{Convergence Theory for Generative Models in Inverse Problems}
+\topic{An agenda for the next five years}
+\textbf{Uncertainty across particle scales.}
+As a co-investigator on the 2026–2030 NSFC Key Program on large-scale interacting particle systems (grant 12531016), I want to separate variation caused by uncertain inputs from fluctuations due to a finite particle sample. I plan to begin with moments whose limiting equations are known and test whether error estimates for those moments remain useful as the particle count increases.
 
-Current diffusion-model-based inversion methods, including ODE-DPS, rely on
-heuristic justifications for the posterior score approximation step.  I plan
-to develop a rigorous error analysis that bounds the Wasserstein distance
-between the learned approximate posterior and the true Bayesian posterior as
-a function of (i)~the score approximation error, (ii)~the ODE discretization
-step size, and (iii)~the forward model accuracy.  This connects F-principle
-theory---which governs the spectral convergence of the score network---with
-classical Bayesian regularization theory, providing what would be, to our
-knowledge, the first end-to-end convergence guarantee for generative inversion
-methods.
+\textbf{Conservation in plasma models.}
+Building on my work on radiation transport, I want to extend operator learning to kinetic plasma models. I plan to compare architectures that enforce a discrete balance law at every step with models trained using a penalty on that balance. Long-time drift in energy provides a test that a short trajectory can easily miss.
 
-\subsection{Structure-Preserving Operator Learning}
-
-Inspired by symplectic integrators and AP schemes in classical numerical
-analysis, I aim to build operator-learning architectures that provably
-preserve nonlinear conservation laws ($L^p$ mass, energy, entropy inequality)
-for Hamiltonian and dissipative PDE systems.  The central technical challenge
-is to enforce these constraints as hard architectural invariants rather than
-loss-function penalties, since penalty-based approaches are known to degrade
-in the stiff multiscale limit---precisely the regime of greatest scientific
-interest.  Success here would generalize the APNN design principle to a broad
-class of physical constraints applicable to fluid mechanics, plasma physics,
-and molecular dynamics simulation.
+\input{contents/conclusion}
+\papers{Wang2026}

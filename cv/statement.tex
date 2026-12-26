@@ -1,0 +1,77 @@
+% Load this file from either statement directory. Keep the CV's own layout
+% independent of the paragraphs, math, references and page titles used here.
+\newcommand{\cvroot}{../cv/}
+\makeatletter
+\input{../cv/identity.tex}
+\makeatother
+\usepackage{amsmath,unicode-math}
+\setmathfont{LibertinusMath-Regular.otf}
+\usepackage[expansion=false]{microtype}
+\newcommand{\homepage}{https://zheng-homepage.netlify.app}
+\newcommand{\revision}{December 2026}
+\directlua{statement = dofile("../cv/statement.lua")}
+\newcommand{\contactmail}{\directlua{tex.sprint(statement.site.email)}}
+\newcommand{\courseurl}[1]{\directlua{tex.sprint(statement.site.teachings["#1"].url)}}
+\newcommand{\softwareurl}[1]{\directlua{tex.sprint(statement.site.software["#1"])}}
+\newcommand{\paperurl}[1]{\directlua{tex.sprint(statement.url("#1"))}}
+\newcommand{\textlink}[2]{\href{#1}{\textcolor{accent}{#2}}}
+\hypersetup{pdftitle={Zheng Ma — \statementname},
+  pdfauthor={Zheng Ma (马征)},pdflang={en},
+  pdfsubject={Computational Mathematics, Shanghai Jiao Tong University}}
+\fancyfoot[L]{\display\sizeat{9.3}{12}\color{ink}\hyperlink{start.0}{%
+  \raisebox{-2pt}{\seal{3}{11}}\hspace{5pt}Zheng Ma\dotsep\color{soft}\shortname}}
+\fancyfoot[C]{\display\sizeat{8.9}{12}\color{soft}\statementnav}
+\newcommand{\bodytype}{\normalfont\sizeat{11.8}{15.8}\color{bodyink}%
+  \setlength{\parskip}{6pt}\emergencystretch=1em\hyphenpenalty=600\exhyphenpenalty=450}
+\newcommand{\firstpage}[1]{%
+  \cvpart{start}{#1}\color{ink}%
+  \noindent\begin{minipage}[c]{\dimexpr\linewidth-99bp\relax}
+    \raggedright
+    {\wordmark\sizeat{28}{33}Zheng Ma}\hspace{10pt}%
+    \raisebox{1.8pt}{\han\sizeat{14}{17}马征}\hspace{13pt}%
+    \raisebox{2pt}{\display\sizeat{15.2}{18}\color{accent}\statementname}\par
+    \vspace{8pt}
+    {\sizeat{12.1}{15.3}{\display\sizeat{12.1}{15.3}Associate Professor}\dotsep
+      School of Mathematical Sciences\\Shanghai Jiao Tong University\par}
+    \vspace{6pt}
+    {\display\sizeat{9.35}{12}\color{soft}
+      \external{mailto:\contactmail}{\contactmail}\hspace{12pt}%
+      \external{\homepage}{zheng-homepage.netlify.app}\hspace{12pt}%
+      \external{\homepage/cv.pdf}{Curriculum vitae}\par}
+  \end{minipage}\hfill
+  \href{\homepage}{\raisebox{-28bp}{\hbox{\pdfextension literal{\directlua{cvorbit(89,66)}}%
+      \rule{0pt}{66bp}\kern89bp}}}\par
+  \vspace{17pt}\bodytype}
+\newcommand{\nextpage}[4]{%
+  \cvpart{#1}{#2}%
+  \parskip=0pt\relax
+  {\display\sizeat{10.5}{14}\color{soft}\hyperlink{start.0}{{\color{ink}Zheng Ma}\dotsep\statementname}%
+  \hfill #3\hspace{7pt}\raisebox{-3pt}{\color{accent}\seal{#4}{15}}\par}
+  \vspace{14pt}\bodytype}
+\newcommand{\pagetitle}[2][]{%
+  \par\noindent\hbox to\linewidth{{\display\sizeat{20}{24}\color{ink}#2}\sectionrule
+  \if\relax\detokenize{#1}\relax\else\kern10pt{\display\color{soft}\sizeat{9.6}{12}#1}\fi}\par}
+\newcommand{\lead}[1]{\par{\stix\sizeat{13.3}{17.6}\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\topic}[2][]{\par\addvspace{13pt}%
+  {\display\sizeat{13.3}{16}\color{accent}#2\hfill
+    {\color{soft}\sizeat{9.65}{12}#1}\par}\nobreak\vspace{-2pt}}
+\newcommand{\smallnote}[1]{\par{\paperface\sizeat{10.6}{13.3}\color{soft}#1\par}}
+\newcommand{\resource}[2]{\external{\courseurl{#1}}{#2}}
+% Keep the papers with the argument they support. Hanging identifiers
+% follow the CV, with a single linked block for each title.
+\newcommand{\papers}[1]{%
+  \par\vskip 15pt plus 1fill\nointerlineskip
+  \vbox{\parskip=0pt\relax
+    \hbox to\linewidth{\display\sizeat{12.2}{15}\color{ink}Selected work\sectionrule
+      \kern10pt{\sizeat{9.3}{12}\color{soft}\external{\homepage/publications}{All publications}}}%
+    \directlua{statement.papers("#1")}}}
+\newcommand{\publication}[5]{%
+  \par\vskip 7.3pt\nointerlineskip
+  \begingroup\leftskip=29pt\relax
+    {\paperface\bfseries\sizeat{10.95}{12.8}\color{ink}\balanced
+      \spaceskip=.24em plus .045em minus .05em
+      \noindent\llap{\makebox[29pt][l]{\href{#2}{\normalfont\mono\sizeat{9.3}{11}\color{accent}#1}}}%
+      \external{#2}{#3}\par}
+    \vskip 1pt{\sizeat{10.15}{12}\color{soft}\rightskip=0pt plus 1fil
+      #4\dotsep\textit{#5}\par}
+  \endgroup}

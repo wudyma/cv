@@ -1,117 +1,19 @@
-%%--------------------------------------------------------------------------
-%%  SECTION 1: INTRODUCTION AND VISION
-%%--------------------------------------------------------------------------
-\section{Introduction and Research Vision}
+\firstpage{Kinetic equations across scales}
+\pagetitle[\external{\homepage/research}{Research projects}]{Kinetic equations across scales}
+\lead{A gas can be close to equilibrium inside a vessel and far from it near a wall. How much of the velocity distribution must we keep to predict the flow in both regions?}
 
-We stand at a remarkable inflection point in computational science.  The most
-pressing open problems of our time---controlled nuclear fusion (spanning both
-inertial and magnetic confinement), precision subsurface imaging via seismic
-full-waveform inversion, accurate dose calculation in radiation therapy, and
-complex multiscale rarefied gas dynamics---share a common mathematical core: they
-require solving kinetic equations and associated inverse problems at scales,
-speeds, and levels of physical fidelity that are fundamentally inaccessible to
-classical numerical methods.
+A kinetic equation resolves position and velocity even when we need only a single moment of the distribution. I develop numerical methods that reduce this cost while preserving the physics of the quantity we want to predict. In my work on radiation transport, seismic imaging and quantum simulation, I also ask how much of that quantity we can recover from limited observations.
 
-Kinetic theory provides the most complete description of matter at the
-mesoscale, the regime bridging quantum mechanics and macroscopic fluid
-dynamics.  The Boltzmann equation, the radiative transfer equation (RTE), and
-the Vlasov--Maxwell system underpin models of plasma confinement in tokamaks,
-photon transport in stellar atmospheres and radiation oncology planning, and
-carrier dynamics in semiconductor devices.  These equations define
-distributions over phase space of dimension $2d$ ($d = 3$ in three spatial
-dimensions), rendering direct discretization intractable for realistic
-problems.  Compounding the curse of dimensionality is the ubiquitous presence
-of multiple temporal and spatial scales---from the mean free path of a single
-particle collision to macroscopic fluid motion---that force classical solvers
-to use extremely fine computational grids even when the macroscopic solution
-is globally smooth.
+\topic{Resolving collisions}
+At Purdue, Jingwei Hu and I studied the cooling of granular gases. A simulation must account for energy lost in collisions between many pairs of velocities. We rewrote the inelastic Boltzmann collision operator as a sum of convolutions amenable to fast Fourier transforms.
 
-Deep learning has demonstrated a striking capacity to approximate
-high-dimensional functions and solution operators, often achieving sample
-complexities that defy classical worst-case predictions.  Yet, the na\"{i}ve
-application of neural networks to physical systems is plagued by fundamental
-limitations: black-box models routinely violate conservation laws, fail
-catastrophically in stiff multiscale regimes (where the Knudsen number
-$\varepsilon \ll 1$), and lack theoretical guarantees for out-of-distribution
-generalization.
+With \(N\) grid points per velocity dimension and \(M\) angular quadrature points, we reduced the cost per evaluation in three dimensions from \(O(N^6)\) to \(O(MN^4\log N)\). Reproducing Haff's cooling law gave us a physical check on the algorithm.
 
-Currently, the dominant trend in AI for Science mirrors that of large language
-models (LLMs): scaling up to massive foundation models in pursuit of a
-``one-model-solves-all'' paradigm for PDEs. My philosophy fundamentally diverges
-from this monolithic approach. Instead, I advocate for developing compact,
-physically infused models tailored to specific governing equations---for
-instance, dedicating one specialized architecture to the radiative transfer
-equation and another to the Boltzmann equation. Within this framework, an LLM
-acts not as a universal PDE solver, but as an intelligent orchestrator
-coordinating an ensemble of domain-specific, physics-aware solvers. I term
-this paradigm the \emph{Agent of Real Physical Science}.
+\topic[\external{\paperurl{Han21983}}{PNAS 2019}]{Deciding which variables to retain}
+Two gases with the same density, mean velocity and temperature can carry different heat fluxes. In our 2019 \emph{PNAS} paper, Jiequn Han, Chao Ma, Weinan E and I learned which additional moments of the velocity distribution to retain and how to close their evolution equations.
 
-My research program brings this vision to life through a framework I call
-\emph{full-stack AI for Science}: a vertically integrated methodology comprising
-(i)~rigorous mathematical analysis of both the physical system and the learning
-algorithm; (ii)~neural architectures that embed physical principles as \emph{hard
-constraints} rather than soft regularization penalties; (iii)~scalable algorithms
-designed for modern accelerated hardware; and (iv)~production-quality
-open-source software. To date, this integrated approach has yielded over 30
-peer-reviewed publications and a suite of widely adopted open-source packages
-(hosted at \href{https://github.com/mazhengcn}{\texttt{github.com/mazhengcn}})
-that are actively utilized across applied mathematics, physics, and engineering.
+We used active learning to refine the closure. We compared its predictions with kinetic simulations and added the initial conditions that exposed the largest errors to the next round of training.
 
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[
-      font=\small\sffamily,
-      node distance=1.8cm and 3cm,
-      box/.style={
-        rectangle,
-        rounded corners=4pt,
-        draw=#1!60!black,
-        fill=#1!5,
-        thick,
-        text width=4.5cm,
-        align=center,
-        minimum height=1.8cm,
-        drop shadow={opacity=0.1, shadow xshift=2pt, shadow yshift=-2pt}
-      },
-      arrow/.style={-{Stealth[scale=1.2]}, thick, color=accentcolor!80}
-    ]
-    % Core Node
-    \node[box=accentcolor, draw=accentcolor, fill=accentcolor!5, text width=4.5cm, font=\large\bfseries\sffamily\color{accentcolor}] (core) {Full-Stack\\[0.1em]AI for Science};
+A complementary question arose in my work with Shi Jin and Jian-Guo Liu. If a scattering coefficient is uncertain, does an approximation in the random variables deteriorate as collisions become more frequent? We proved spectral convergence of a stochastic Galerkin approximation uniformly in the Knudsen number. I now use that same change of scale to test learned solvers.
 
-    % Surrounding Nodes
-    \node[box=accentcolor!60!blue, above right=of core, xshift=0cm, yshift=0cm] (thrust1) {\textbf{T1: Multiscale AI}\\[0.2em]APNNs \& DeepRTE Foundation Models};
-    \node[box=accentcolor!50!cyan, right=of core, xshift=-1cm, yshift=0cm] (thrust2) {\textbf{T2: PDE Inverse Problems}\\[0.2em]ODE-DPS Gen. Prior \& Unsupervised FWI};
-    \node[box=accentcolor!60!purple, below right=of core, xshift=0cm, yshift=0cm] (thrust3) {\textbf{T3: Fast Spectral Solvers}\\[0.2em]Asymptotic-Preserving UQ \& Benchmarking Data};
-
-    % Connections
-    \draw[arrow] (core.east) to[out=0, in=180] (thrust1.west);
-    \draw[arrow] (core.east) -- (thrust2.west);
-    \draw[arrow] (core.east) to[out=0, in=180] (thrust3.west);
-
-    % Sub-connections to show synergy
-    \draw[arrow, dashed, -stealth, draw=accentcolor!60!blue] (thrust3.north) to[out=90, in=270] node[right=0.1cm, font=\scriptsize\sffamily\color{black!70}, align=center]{Reference\\Data} (thrust2.south);
-    \draw[arrow, dashed, -stealth, draw=accentcolor!60!blue] (thrust2.north) to[out=90, in=270] node[right=0.1cm, font=\scriptsize\sffamily\color{black!70}, align=center]{Neural\\Priors} (thrust1.south);
-
-    % Outer background for vertical integration
-    \begin{scope}[on background layer]
-      \node[
-        rectangle,
-        rounded corners=8pt,
-        draw=gray!30,
-        fill=gray!3,
-        dashed,
-        fit=(thrust1) (thrust2) (thrust3) (core),
-        inner sep=0.8cm
-      ] (bg) {};
-    \end{scope}
-    \node[anchor=south west, font=\small\bfseries\sffamily\color{accentcolor!80}, text width=12cm] at (bg.north west) {Vertically Integrated: Analysis $\to$ Algorithms $\to$ Open-Source Delivery};
-  \end{tikzpicture}
-  \vspace{-1em}
-  \caption{Overview of my research program. The unifying methodology involves rigorous mathematical analysis acting as hard constraints on AI architectures, supported by fast classical solvers for theoretical and numerical validation.}
-\end{figure}
-
-The work spans three interconnected thrusts: \textbf{(1)
-structure-preserving AI for multiscale kinetic equations}; \textbf{(2)
-AI-driven methods for PDE-constrained inverse problems}; and \textbf{(3)
-fast spectral algorithms} that serve as both the theoretical bedrock and the
-benchmark gold standard for the AI-based methods.
+\papers{HU2019119,Han21983,Jin2017}

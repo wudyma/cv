@@ -1,12 +1,23 @@
 CVS := cv cv-zh cv-short cv-short-zh
 PDFS := $(addsuffix .pdf,$(CVS))
+STATEMENTS := research-statement teaching-statement
+STATEMENT_PDFS := $(addsuffix .pdf,$(STATEMENTS))
 LATEXMK ?= latexmk
 UV := uv run --no-cache --no-project python
 IMAGE ?= zheng-cv:local
 
-.PHONY: all $(PDFS) sync check-cv test proof-cv ci clean distclean
+.PHONY: all $(PDFS) statements $(STATEMENT_PDFS) sync check-cv test proof-cv ci clean distclean
 
 all: $(PDFS)
+
+# Use the checked-in CV snapshot. The Lua readers also depend on JSON and
+# bibliography files that latexmk cannot always discover from the TeX log.
+statements: $(STATEMENT_PDFS)
+
+$(STATEMENT_PDFS):
+	mkdir -p dist
+	cd $(@:.pdf=) && $(LATEXMK) -norc -g -lualatex -halt-on-error -interaction=nonstopmode -outdir=../build/$(@:.pdf=) main.tex
+	cp build/$(@:.pdf=)/main.pdf dist/$@
 
 sync:
 	@if command -v bun >/dev/null || test -n "$$HOMEPAGE_DIR" || test -e ../homepage/lib/db/publications.json; then \
@@ -48,7 +59,7 @@ $(PDFS): sync
 
 # Never remove published documents or unrelated work under build/.
 clean:
-	$(RM) -r $(addprefix build/,$(CVS))
+	$(RM) -r $(addprefix build/,$(CVS) $(STATEMENTS))
 
 distclean: clean
 	$(RM) -r build/ci build/preview

@@ -36,22 +36,25 @@ Semibold to keep publication titles consistent across TeX Live releases.
 | Read data from a local homepage checkout | Bun |
 | Run `make test` | uv, Python 3 and Poppler utilities |
 | Run `make proof-cv` | The test tools plus Ghostscript and optional ImageMagick for contact sheets |
-| Build the research statement | Biber for the bibliography |
+| Build the statements | LuaLaTeX with unicode-math, Libertinus Math and TikZ |
 
 Run `make` to refresh `dist/`. For editor previews, `latexmk` uses the
 [shared configuration](../.latexmkrc) and writes to `aux/` beside the source.
 From the repository root, bare `latexmk` builds the four CVs from the snapshot.
 The VS Code LaTeX Workshop recipe runs it on the active document.
 
-The [research](../research-statement/) and [teaching](../teaching-statement/)
-statements are maintained separately. Build either one from the repository root.
+Run `make statements` to refresh both published statements. For just one,
+run `make research-statement.pdf` or `make teaching-statement.pdf`. Keep the
+[shared CV files](../cv/) alongside both source directories. LuaLaTeX reads
+the bibliography and homepage snapshot directly. For editor previews, run
+either command from the repository root.
 
 ```sh
 latexmk research-statement/main.tex
 latexmk teaching-statement/main.tex
 ```
 
-`make clean` clears the four native CV build directories. `make distclean`
+`make clean` clears the native CV and statement build directories. `make distclean`
 also clears the isolated CI outputs and preview directory. Both keep `dist/`.
 
 ## Environment updates
